@@ -1,0 +1,118 @@
+{
+  "0edf1a20af903b3e9c4edb3659b88aa66aae8a4ac517710b36a6635faad103e2": {
+    "status": "clear",
+    "reference": "SIM-RISK-101"
+  },
+  "959e220363e1e4a469be6f465e856c6df93ac8d8b5d10699d19bb2b0918db1c3": {
+    "status": "clear",
+    "reference": "SIM-RISK-102"
+  },
+  "62424ac9bdc07bcc54da03b4a1377896114fb3e4cdc62f2ff6fb89b2655fc963": {
+    "status": "clear",
+    "reference": "SIM-RISK-103"
+  },
+  "d5237a52c8996f55056d85b004e89a5e165a783049bf84235d6e2d9d37dad39b": {
+    "status": "hit",
+    "reference": "SIM-RISK-104"
+  },
+  "76232a7905702b76d98421b7419881120481afc5a3d09bed1083a74c6a9ef18a": {
+    "status": "clear",
+    "reference": "SIM-RISK-105"
+  },
+  "b767b01fffec2207c7908faa97981f37383a0420fd8562207cf9390e06d09c99": {
+    "status": "clear",
+    "reference": "SIM-RISK-106"
+  },
+  "84109f887aec326099773314b6368fbc1e5e7624d759ad36673788387ab7b79e": {
+    "status": "clear",
+    "reference": "SIM-RISK-107"
+  },
+  "7397401efdd8b975a2270726e6a7af118e270f92bd49794aaa404dff18ff7155": {
+    "status": "clear",
+    "reference": "SIM-RISK-108"
+  },
+  "5eea1fbd7ea4e33bf12a137f9c6e49053f792b4226aef829e210dee78eadc62f": {
+    "status": "clear",
+    "reference": "SIM-RISK-109"
+  },
+  "3fb46d65b3d8d75b61e83d5b360e542a8edea708031e966de01bcfaf15c4ef07": {
+    "status": "clear",
+    "reference": "SIM-RISK-110"
+  },
+  "c59f8641ddbaca43b358ea4ff870e1e7fd3d092e45c9831b27427d5d3567bd34": {
+    "status": "clear",
+    "reference": "SIM-RISK-111"
+  },
+  "85a9e88340e8f0035a83bdd8d5c895cb37f1442801ba5be2a0839972e3eabce4": {
+    "status": "clear",
+    "reference": "SIM-RISK-112"
+  },
+  "cdf3261699f42297599d231449fc33df7252e480479d3a470c6c1beed339ff7b": {
+    "status": "clear",
+    "reference": "SIM-RISK-113"
+  },
+  "27d5b6b9e3fbf4fb3e86589abda85daaf1da325234279b1bea2d536206d21228": {
+    "status": "clear",
+    "reference": "SIM-RISK-114"
+  },
+  "eb6d9de2c59ea8d2e8d0a201685804d52188f0745b04cb4956817166b7ce03e4": {
+    "status": "clear",
+    "reference": "SIM-RISK-115"
+  },
+  "fba2e4e69959f179841f7c62a5e3156d8b2c10d0dfb9aea41ea3af405a3db78a": {
+    "status": "clear",
+    "reference": "SIM-RISK-116"
+  },
+  "35967afc9410694d0bdbb832f9dfc5db8a60e993c8a6f79d928c4149aba4ce3c": {
+    "status": "clear",
+    "reference": "SIM-RISK-117"
+  },
+  "d9724551a9d28f1a884326b6cbfd7adcd633d77801ef1d5a0a5a739cc776a5bd": {
+    "status": "clear",
+    "reference": "SIM-RISK-118"
+  },
+  "4ad4332db2a08c641715fe8a69b74d0e8799245e9e64ea47a9fdd1f03a1e0ce0": {
+    "status": "clear",
+    "reference": "SIM-RISK-119"
+  },
+  "71e9fbbf28a1ff4655c94098fe07aacfba09171ea72ff6cab9bf4bf270d23a01": {
+    "status": "clear",
+    "reference": "SIM-RISK-120"
+  },
+  "187695edb70f1f5312aca0f9dd0bacef8b820b4d0ccba03d4d6a32ccee189169": {
+    "status": "clear",
+    "reference": "SIM-RISK-121"
+  },
+  "b0c9c83243b0f9ebef7c3d50397e75d5ac84f42f26dc868f1f5b4664670aecf3": {
+    "status": "clear",
+    "reference": "SIM-RISK-122"
+  },
+  "6e1039bba16e5ab5e658954dfb469593118e27bb7dee9be99a757b45d26e8e91": {
+    "status": "clear",
+    "reference": "SIM-RISK-123"
+  },
+  "401a4af5b016a64b713fd536bf7906e6d5aa2fd53903cc29c2d71cd8a7e2b745": {
+    "status": "clear",
+    "reference": "SIM-RISK-124"
+  },
+  "1f7a8bf66e793acf32203d53ad42cd2c9b83d2270b7e12c8cd2a9a7b3d246ee7": {
+    "status": "hit",
+    "reference": "SIM-RISK-125"
+  },
+  "a68ed8180cabd576e2b06cecce3dfa46ba0aba215b978c42852b97b0ec7fa629": {
+    "status": "clear",
+    "reference": "SIM-RISK-126"
+  },
+  "b7e45efcd17c2733213d89d104ef74a06dedf4a7ae7d31c0a2976654f797ac9d": {
+    "status": "clear",
+    "reference": "SIM-RISK-127"
+  },
+  "2e1b72b51e683134334d3624c7535636e32556c577dc4f3db758e37f5e94142a": {
+    "status": "clear",
+    "reference": "SIM-RISK-128"
+  },
+  "b84742d3c822b42398c98072a8cac623012e19ed1f11bb4d9c71644637b816f6": {
+    "status": "clear",
+    "reference": "SIM-RISK-129"
+  }
+}

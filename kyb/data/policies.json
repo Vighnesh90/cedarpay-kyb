@@ -1,0 +1,42 @@
+{
+  "version": "US-KYB-1.5",
+  "country": "US",
+  "minimum_quality": 3,
+  "review_risk": ["medium", "high"],
+  "audit_rate": 0.01,
+  "correctable_fields": ["address"],
+  "document_headings": {
+    "Registration certificate": "registration_certificate",
+    "Business registration certificate": "registration_certificate",
+    "Certificate of registration": "registration_certificate",
+    "Certificado de registro": "registration_certificate",
+    "Certificate of incorporation": "incorporation_certificate",
+    "Articles of incorporation": "articles_of_incorporation",
+    "Bylaws": "bylaws",
+    "Articles of association": "articles_of_association",
+    "Board meeting minutes": "board_minutes",
+    "Retail purchase receipt": "other",
+    "Business address statement": "address_evidence",
+    "Constancia de domicilio comercial": "address_evidence"
+  },
+  "requirements": {
+    "Business registration": {
+      "id": "US-REG-01",
+      "types": ["registration_certificate", "incorporation_certificate", "articles_of_incorporation"],
+      "issuers": ["Cedar State Business Registry"],
+      "fields": ["legal_name", "registration_number", "address", "expiry_date"],
+      "identifier_patterns": {"registration_number": "\\bCS-[0-9]{5}\\b"},
+      "allow_address_lookup": true,
+      "rule": "Accept only state-issued registration or incorporation certificates or filed articles issued by an allowed US registry. Verify legal name, registration number, business address, and a labeled, unexpired document expiry date. Bylaws, minutes, and unrelated documents do not establish registration. Allow trusted same-entity registry address evidence only when a complete, legible document has no printed address."
+    },
+    "Business address": {
+      "id": "US-ADDR-01",
+      "types": ["address_evidence"],
+      "issuers": ["Cedar State Business Registry", "Harbor Municipal Utilities"],
+      "fields": ["legal_name", "registration_number", "address", "expiry_date"],
+      "identifier_patterns": {"registration_number": "\\bCS-[0-9]{5}\\b"},
+      "allow_address_lookup": true,
+      "rule": "Accept registry or municipal utility evidence from an allowed US issuer. Spanish versions are eligible under the same rule. Verify legal name, registration number, business address, and a labeled, unexpired document expiry date. When a complete, legible document has no printed address, allow a trusted independent registry record for the same business and corroborated locality. Registry records do not establish occupancy."
+    }
+  }
+}

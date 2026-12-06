@@ -1,0 +1,3214 @@
+{
+  "timestamp": "2026-12-06T05:40:05+00:00",
+  "report_schema": 5,
+  "policy_version": "US-KYB-1.5",
+  "case_ids": [
+    "CP-K103",
+    "CP-K107",
+    "CP-K111",
+    "CP-K112",
+    "CP-K117",
+    "CP-K121",
+    "CP-K122",
+    "CP-K123",
+    "CP-K124",
+    "CP-K125",
+    "CP-K126",
+    "CP-K129"
+  ],
+  "reference_date": "2026-12-06",
+  "field_scope": [
+    "legal_name",
+    "registration_number",
+    "address",
+    "expiry_date"
+  ],
+  "extraction_field_scope": [
+    "legal_name",
+    "registration_number",
+    "address",
+    "expiry_date",
+    "issuing_authority"
+  ],
+  "corpus_sha256": "bc4e6748491954ed51c2472ea0887f8988673a3f9810fccb8f4e7d08319b41e5",
+  "workflow_sha256": "0c0e370acc28d2ac93f2cc84cb27098b3af01f63332c02b5ebeb7b53e54b1f28",
+  "deterministic_stages": [
+    "identification"
+  ],
+  "deterministic_identification": {
+    "metrics": {
+      "Identification · document type": [
+        10,
+        10
+      ],
+      "Identification · issuer": [
+        10,
+        10
+      ],
+      "Identification · expected verdict": [
+        12,
+        12
+      ],
+      "Identification · type and issuer eligibility": [
+        10,
+        10
+      ],
+      "Identification · acceptability": [
+        10,
+        10
+      ],
+      "Identification · local result available": [
+        12,
+        12
+      ]
+    }
+  },
+  "document_sha256": {
+    "CP-K103": "7d1b8d57fee1ebba7c4452e09d11ca3222fc6976e7ba32b54d688506b5a99d3c",
+    "CP-K107": "c50132e1a232c544bb5d3a8a3acd1eb71c80f17bfe3c2004546dd70c3e1b8845",
+    "CP-K111": "26e5be4e89d49787d1c87a20d0adcb6a3f26a9c4e712a43ccb5143bc941f6e64",
+    "CP-K112": "c965c80b2063f8750a7ba490ecffa42d15242de0bb5b976cd8e895b633d70ee3",
+    "CP-K117": "539378e4dbc84ac7f35557e8bf45046bb2c10a732ca74b2d3312bdcc8f8d4c12",
+    "CP-K121": "33b55ff9aea29d853698b8be2b739d47f75c8ca943bc869b99e1df7464de768f",
+    "CP-K122": "da3dcceee7b637bdda36766d171db261e91cc4629cddea54d11b9b84dd4b6456",
+    "CP-K123": "af7141c57852a2c78b9ca497bf6619797d377b99ab0b6f2b83b46925f92cb154",
+    "CP-K124": "502e109ff2ae187ec7c0baaeeab12214f535cfb2cf7efc5ef16e7bd573f2abaa",
+    "CP-K125": "b517e2f03866f39cb4df62f1995fe6ff15e489880abdbf042ec8665a2417a91a",
+    "CP-K126": "1d43b0207086b95999c26737effaa383f08c53220ebd6d548832526656a14646",
+    "CP-K129": "a9f740e37c041e41fb2869ee1207c312a50a920c7292339de24465a9c5136924"
+  },
+  "address_mode": "Explicit evaluation simulation",
+  "address_probe_scope": "Independently corroborated document and registry inputs; production fraud state remains unchanged.",
+  "scoring": {
+    "accuracy": 80,
+    "cost": 10,
+    "latency": 10,
+    "latency_p50": 75,
+    "latency_p90": 25,
+    "normalization": "inverted min-max; ties score 1",
+    "accuracy_checks": {
+      "extraction": [
+        "Extraction · supported exact field",
+        "Extraction · missing field",
+        "Extraction · invalid field abstention",
+        "Extraction · unreadable field abstention",
+        "Extraction · Spanish evidence retained"
+      ],
+      "fraud_quality": [
+        "Fraud and quality · recommendation"
+      ],
+      "address_verification": [
+        "Address verification · lookup disposition"
+      ],
+      "validation": [
+        "Validation · field agreement"
+      ],
+      "decision": [
+        "Decision · correct disposition"
+      ]
+    },
+    "latency_population": "isolated agent calls"
+  },
+  "baseline": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "low"
+  },
+  "configurations": [
+    {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 3396.0,
+          "p50_ms": 3396.0,
+          "p90_ms": 4161.8,
+          "input_tokens": 44422,
+          "output_tokens": 6547,
+          "reasoning_tokens": 1115,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.007715699999999999,
+          "mean_case_cost_usd": 0.000642975,
+          "priced_cases": 12,
+          "latency_score": 0.9166115750022767,
+          "cost_score": 1.0,
+          "composite_score": 99.16611575002277
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              11,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              1,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 2055.0,
+          "p50_ms": 2055.0,
+          "p90_ms": 2575.2000000000003,
+          "input_tokens": 53366,
+          "output_tokens": 2743,
+          "reasoning_tokens": 1001,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.00582682,
+          "mean_case_cost_usd": 0.00048556833333333334,
+          "priced_cases": 12,
+          "latency_score": 1.0,
+          "cost_score": 1.0,
+          "composite_score": 100.0
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 1606.0,
+          "p50_ms": 1606.0,
+          "p90_ms": 1720.5,
+          "input_tokens": 3761,
+          "output_tokens": 288,
+          "reasoning_tokens": 68,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0005201,
+          "mean_case_cost_usd": 0.000130025,
+          "priced_cases": 4,
+          "latency_score": 1.0,
+          "cost_score": 1.0,
+          "composite_score": 100.0
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              48,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 1928.5,
+          "p50_ms": 1928.5,
+          "p90_ms": 2141.4,
+          "input_tokens": 11592,
+          "output_tokens": 3232,
+          "reasoning_tokens": 376,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0027752,
+          "mean_case_cost_usd": 0.00023126666666666666,
+          "priced_cases": 12,
+          "latency_score": 1.0,
+          "cost_score": 1.0,
+          "composite_score": 100.0
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 1256.5,
+          "p50_ms": 1256.5,
+          "p90_ms": 1532.8,
+          "input_tokens": 22330,
+          "output_tokens": 1145,
+          "reasoning_tokens": 150,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0028055,
+          "mean_case_cost_usd": 0.00023379166666666665,
+          "priced_cases": 12,
+          "latency_score": 1.0,
+          "cost_score": 1.0,
+          "composite_score": 93.33333333333333
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 3572.0,
+          "p50_ms": 3572.0,
+          "p90_ms": 3882.1,
+          "input_tokens": 44422,
+          "output_tokens": 7219,
+          "reasoning_tokens": 2181,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.008051699999999998,
+          "mean_case_cost_usd": 0.0006709749999999999,
+          "priced_cases": 12,
+          "latency_score": 0.8998293175976437,
+          "cost_score": 0.9987488889873559,
+          "composite_score": 98.98578206585
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 2757.5,
+          "p50_ms": 2757.5,
+          "p90_ms": 3839.0,
+          "input_tokens": 53366,
+          "output_tokens": 3900,
+          "reasoning_tokens": 2097,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.00640532,
+          "mean_case_cost_usd": 0.0005337766666666667,
+          "priced_cases": 12,
+          "latency_score": 0.931106343470373,
+          "cost_score": 0.9983164453056587,
+          "composite_score": 99.29422788776031
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 2108.0,
+          "p50_ms": 2108.0,
+          "p90_ms": 2189.3,
+          "input_tokens": 3761,
+          "output_tokens": 407,
+          "reasoning_tokens": 181,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0005796,
+          "mean_case_cost_usd": 0.0001449,
+          "priced_cases": 4,
+          "latency_score": 0.7000450123337333,
+          "cost_score": 0.9970507908341553,
+          "composite_score": 96.97095803167888
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              48,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2065.0,
+          "p50_ms": 2065.0,
+          "p90_ms": 2630.2000000000003,
+          "input_tokens": 11592,
+          "output_tokens": 3455,
+          "reasoning_tokens": 598,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0028866999999999994,
+          "mean_case_cost_usd": 0.00024055833333333328,
+          "priced_cases": 12,
+          "latency_score": 0.9331551009733738,
+          "cost_score": 0.9989904459060092,
+          "composite_score": 99.32145546879383
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 1751.5,
+          "p50_ms": 1751.5,
+          "p90_ms": 2407.3,
+          "input_tokens": 22330,
+          "output_tokens": 2061,
+          "reasoning_tokens": 1089,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0032635,
+          "mean_case_cost_usd": 0.0002719583333333333,
+          "priced_cases": 12,
+          "latency_score": 0.8402223767473886,
+          "cost_score": 0.996582204328959,
+          "composite_score": 91.7013791440968
+        }
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              0,
+              1
+            ]
+          },
+          "accuracy": 0.9821428571428571,
+          "accuracy_count": [
+            55,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 4786.0,
+          "p50_ms": 4786.0,
+          "p90_ms": 5557.3,
+          "input_tokens": 44422,
+          "output_tokens": 9022,
+          "reasoning_tokens": 3621,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.008953200000000001,
+          "mean_case_cost_usd": 0.0007461000000000001,
+          "priced_cases": 12,
+          "latency_score": 0.7048105108708469,
+          "cost_score": 0.9953921134578959,
+          "composite_score": 95.573454814716
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              11,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              1,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 3773.5,
+          "p50_ms": 3773.5,
+          "p90_ms": 4959.6,
+          "input_tokens": 53366,
+          "output_tokens": 5290,
+          "reasoning_tokens": 3655,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.00710032,
+          "mean_case_cost_usd": 0.0005916933333333334,
+          "priced_cases": 12,
+          "latency_score": 0.8393384160759421,
+          "cost_score": 0.9962938515069254,
+          "composite_score": 98.35632267582868
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 1799.5,
+          "p50_ms": 1799.5,
+          "p90_ms": 2182.5,
+          "input_tokens": 3761,
+          "output_tokens": 456,
+          "reasoning_tokens": 231,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0006041,
+          "mean_case_cost_usd": 0.000151025,
+          "priced_cases": 4,
+          "latency_score": 0.8506657706414018,
+          "cost_score": 0.9958364105893956,
+          "composite_score": 98.46502181230798
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              48,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2083.5,
+          "p50_ms": 2083.5,
+          "p90_ms": 2674.8,
+          "input_tokens": 11592,
+          "output_tokens": 4019,
+          "reasoning_tokens": 906,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0031687000000000004,
+          "mean_case_cost_usd": 0.0002640583333333334,
+          "priced_cases": 12,
+          "latency_score": 0.9251931740261117,
+          "cost_score": 0.996437134206409,
+          "composite_score": 99.2163030823252
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 1964.5,
+          "p50_ms": 1964.5,
+          "p90_ms": 2386.7000000000003,
+          "input_tokens": 22330,
+          "output_tokens": 2444,
+          "reasoning_tokens": 1505,
+          "actual_models": [
+            "gpt-6-luna"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.003455,
+          "mean_case_cost_usd": 0.0002879166666666667,
+          "priced_cases": 12,
+          "latency_score": 0.7928262029698757,
+          "cost_score": 0.99515314784205,
+          "composite_score": 91.21312684145259
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "reasoning_effort": "low",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2921.0,
+          "p50_ms": 2921.0,
+          "p90_ms": 3184.2,
+          "input_tokens": 44422,
+          "output_tokens": 4969,
+          "reasoning_tokens": 1343,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.055677000000000004,
+          "mean_case_cost_usd": 0.004639750000000001,
+          "priced_cases": 12,
+          "latency_score": 1.0,
+          "cost_score": 0.8214139565157005,
+          "composite_score": 98.21413956515701
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              11,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 2198.0,
+          "p50_ms": 2198.0,
+          "p90_ms": 4024.8,
+          "input_tokens": 53366,
+          "output_tokens": 3420,
+          "reasoning_tokens": 1604,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.0554145,
+          "mean_case_cost_usd": 0.004617875,
+          "priced_cases": 12,
+          "latency_score": 0.9727062600389378,
+          "cost_score": 0.8556895912783193,
+          "composite_score": 91.61729184650589
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 2146.5,
+          "p50_ms": 2146.5,
+          "p90_ms": 2168.6,
+          "input_tokens": 3761,
+          "output_tokens": 395,
+          "reasoning_tokens": 112,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.00459825,
+          "mean_case_cost_usd": 0.0011495625,
+          "priced_cases": 4,
+          "latency_score": 0.6838305851412491,
+          "cost_score": 0.797860212442193,
+          "composite_score": 94.81690797583441
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              44,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2010.0,
+          "p50_ms": 2010.0,
+          "p90_ms": 2221.6,
+          "input_tokens": 11592,
+          "output_tokens": 3426,
+          "reasoning_tokens": 593,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.024111,
+          "mean_case_cost_usd": 0.00200925,
+          "priced_cases": 12,
+          "latency_score": 0.9708204925623105,
+          "cost_score": 0.8068193341832299,
+          "composite_score": 97.7763982674554
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              10,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.8333333333333334,
+          "accuracy_count": [
+            10,
+            12
+          ],
+          "disposition_accuracy": [
+            10,
+            12
+          ],
+          "median_ms": 1704.5,
+          "p50_ms": 1704.5,
+          "p90_ms": 2433.0,
+          "input_tokens": 22330,
+          "output_tokens": 2190,
+          "reasoning_tokens": 1134,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.026602500000000005,
+          "mean_case_cost_usd": 0.0022168750000000005,
+          "priced_cases": 12,
+          "latency_score": 0.8495423961330474,
+          "cost_score": 0.8224164113891698,
+          "composite_score": 83.38625474188885
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "reasoning_effort": "medium",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              0,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              0,
+              1
+            ]
+          },
+          "accuracy": 0.9642857142857143,
+          "accuracy_count": [
+            54,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 4312.5,
+          "p50_ms": 4312.5,
+          "p90_ms": 5633.3,
+          "input_tokens": 44422,
+          "output_tokens": 8004,
+          "reasoning_tokens": 4561,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.06933450000000001,
+          "mean_case_cost_usd": 0.005777875000000001,
+          "priced_cases": 12,
+          "latency_score": 0.7648358343990098,
+          "cost_score": 0.7705596450419326,
+          "composite_score": 92.49681193726656
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 6704.0,
+          "p50_ms": 6704.0,
+          "p90_ms": 12986.400000000001,
+          "input_tokens": 53366,
+          "output_tokens": 8722,
+          "reasoning_tokens": 6916,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.07927350000000001,
+          "mean_case_cost_usd": 0.006606125000000001,
+          "priced_cases": 12,
+          "latency_score": 0.521287460041788,
+          "cost_score": 0.786254964740224,
+          "composite_score": 93.07542424782012
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 2248.5,
+          "p50_ms": 2248.5,
+          "p90_ms": 2302.6,
+          "input_tokens": 3899,
+          "output_tokens": 659,
+          "reasoning_tokens": 378,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.00588975,
+          "mean_case_cost_usd": 0.0014724375000000002,
+          "priced_cases": 4,
+          "latency_score": 0.6182397788999382,
+          "cost_score": 0.7338450252541524,
+          "composite_score": 93.5208480415409
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              44,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2063.5,
+          "p50_ms": 2063.5,
+          "p90_ms": 2854.5,
+          "input_tokens": 11592,
+          "output_tokens": 4494,
+          "reasoning_tokens": 1655,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.028917,
+          "mean_case_cost_usd": 0.00240975,
+          "priced_cases": 12,
+          "latency_score": 0.9222442172158493,
+          "cost_score": 0.7633043837283421,
+          "composite_score": 96.85548600944192
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              10,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.8333333333333334,
+          "accuracy_count": [
+            10,
+            12
+          ],
+          "disposition_accuracy": [
+            10,
+            12
+          ],
+          "median_ms": 2000.0,
+          "p50_ms": 2000.0,
+          "p90_ms": 3502.5000000000005,
+          "input_tokens": 22330,
+          "output_tokens": 3509,
+          "reasoning_tokens": 2480,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.032538,
+          "mean_case_cost_usd": 0.0027115,
+          "priced_cases": 12,
+          "latency_score": 0.7247024948064804,
+          "cost_score": 0.7781231227309531,
+          "composite_score": 81.69492284204101
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4-mini",
+      "reasoning_effort": "high",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 6839.5,
+          "p50_ms": 6839.5,
+          "p90_ms": 10669.300000000001,
+          "input_tokens": 44422,
+          "output_tokens": 16739,
+          "reasoning_tokens": 13224,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.10864199999999999,
+          "mean_case_cost_usd": 0.009053499999999999,
+          "priced_cases": 12,
+          "latency_score": 0.32483391096154257,
+          "cost_score": 0.6241964125136422,
+          "composite_score": 89.49030323475185
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              11,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              1,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              11,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 9257.5,
+          "p50_ms": 9257.5,
+          "p90_ms": 25038.600000000006,
+          "input_tokens": 53366,
+          "output_tokens": 25402,
+          "reasoning_tokens": 23622,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.15433349999999998,
+          "mean_case_cost_usd": 0.012861125,
+          "priced_cases": 12,
+          "latency_score": 0.18786097091419948,
+          "cost_score": 0.5678148344770348,
+          "composite_score": 80.89009138724568
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 2647.5,
+          "p50_ms": 2647.5,
+          "p90_ms": 2818.9,
+          "input_tokens": 3940,
+          "output_tokens": 752,
+          "reasoning_tokens": 471,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.006338999999999999,
+          "mean_case_cost_usd": 0.0015847499999999998,
+          "priced_cases": 4,
+          "latency_score": 0.362607991460833,
+          "cost_score": 0.71157725688851,
+          "composite_score": 90.74185248349343
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              44,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2477.0,
+          "p50_ms": 2477.0,
+          "p90_ms": 3944.9,
+          "input_tokens": 11592,
+          "output_tokens": 5908,
+          "reasoning_tokens": 3069,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.035280000000000006,
+          "mean_case_cost_usd": 0.0029400000000000003,
+          "priced_cases": 12,
+          "latency_score": 0.7395419846549036,
+          "cost_score": 0.7056918931448108,
+          "composite_score": 94.45233877799714
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              10,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.8333333333333334,
+          "accuracy_count": [
+            10,
+            12
+          ],
+          "disposition_accuracy": [
+            10,
+            12
+          ],
+          "median_ms": 2725.5,
+          "p50_ms": 2725.5,
+          "p90_ms": 5022.900000000001,
+          "input_tokens": 22330,
+          "output_tokens": 6610,
+          "reasoning_tokens": 5466,
+          "actual_models": [
+            "gpt-5.4-mini-2026-03-17"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.04649249999999999,
+          "mean_case_cost_usd": 0.0038743749999999993,
+          "priced_cases": 12,
+          "latency_score": 0.4776801632416265,
+          "cost_score": 0.6739885600856688,
+          "composite_score": 78.18335389993962
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "reasoning_effort": "low",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              0,
+              1
+            ]
+          },
+          "accuracy": 0.9821428571428571,
+          "accuracy_count": [
+            55,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 3358.5,
+          "p50_ms": 3358.5,
+          "p90_ms": 3911.3,
+          "input_tokens": 44422,
+          "output_tokens": 4478,
+          "reasoning_tokens": 889,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.10680100000000001,
+          "mean_case_cost_usd": 0.008900083333333334,
+          "priced_cases": 12,
+          "latency_score": 0.9270060353865429,
+          "cost_score": 0.6310514582704209,
+          "composite_score": 94.15200350799822
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 3804.5,
+          "p50_ms": 3804.5,
+          "p90_ms": 4763.3,
+          "input_tokens": 53366,
+          "output_tokens": 2934,
+          "reasoning_tokens": 959,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.082961,
+          "mean_case_cost_usd": 0.006913416666666666,
+          "priced_cases": 12,
+          "latency_score": 0.8391036001863121,
+          "cost_score": 0.7755235767793194,
+          "composite_score": 96.14627176965632
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 1910.0,
+          "p50_ms": 1910.0,
+          "p90_ms": 2166.4,
+          "input_tokens": 3761,
+          "output_tokens": 263,
+          "reasoning_tokens": 18,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.013347500000000002,
+          "mean_case_cost_usd": 0.003336875,
+          "priced_cases": 4,
+          "latency_score": 0.7989372515527688,
+          "cost_score": 0.3641901570763672,
+          "composite_score": 91.63127408629137
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              44,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 2411.0,
+          "p50_ms": 2411.0,
+          "p90_ms": 2965.7000000000003,
+          "input_tokens": 11592,
+          "output_tokens": 3250,
+          "reasoning_tokens": 405,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.07773000000000001,
+          "mean_case_cost_usd": 0.006477500000000001,
+          "priced_cases": 12,
+          "latency_score": 0.8095290155594981,
+          "cost_score": 0.32133699368372254,
+          "composite_score": 91.3086600924322
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 2965.5,
+          "p50_ms": 2965.5,
+          "p90_ms": 3793.5,
+          "input_tokens": 22330,
+          "output_tokens": 2344,
+          "reasoning_tokens": 769,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "low"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.070825,
+          "mean_case_cost_usd": 0.005902083333333333,
+          "priced_cases": 12,
+          "latency_score": 0.4891793153731091,
+          "cost_score": 0.4924088370166673,
+          "composite_score": 83.14921485723109
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "reasoning_effort": "medium",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 6187.5,
+          "p50_ms": 6187.5,
+          "p90_ms": 8594.8,
+          "input_tokens": 44422,
+          "output_tokens": 7489,
+          "reasoning_tokens": 4004,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.22339,
+          "mean_case_cost_usd": 0.018615833333333335,
+          "priced_cases": 12,
+          "latency_score": 0.45540500555801655,
+          "cost_score": 0.1969271075169802,
+          "composite_score": 86.52332113074996
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 7075.5,
+          "p50_ms": 7075.5,
+          "p90_ms": 10996.7,
+          "input_tokens": 53366,
+          "output_tokens": 7299,
+          "reasoning_tokens": 5298,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.2429,
+          "mean_case_cost_usd": 0.020241666666666668,
+          "priced_cases": 12,
+          "latency_score": 0.5144365136144179,
+          "cost_score": 0.3100679946561615,
+          "composite_score": 88.24504508270579
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 2517.0,
+          "p50_ms": 2517.0,
+          "p90_ms": 2842.6,
+          "input_tokens": 3874,
+          "output_tokens": 453,
+          "reasoning_tokens": 197,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.016479999999999998,
+          "mean_case_cost_usd": 0.00412,
+          "priced_cases": 4,
+          "latency_score": 0.4231375136185085,
+          "cost_score": 0.20892296863924972,
+          "composite_score": 86.32060482257758
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              48,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 3251.5,
+          "p50_ms": 3251.5,
+          "p90_ms": 3827.7000000000003,
+          "input_tokens": 11592,
+          "output_tokens": 3985,
+          "reasoning_tokens": 1159,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.088755,
+          "mean_case_cost_usd": 0.00739625,
+          "priced_cases": 12,
+          "latency_score": 0.5068342170633598,
+          "cost_score": 0.22151337138552477,
+          "composite_score": 87.28347588448885
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 4027.5,
+          "p50_ms": 4027.5,
+          "p90_ms": 5704.1,
+          "input_tokens": 22330,
+          "output_tokens": 3737,
+          "reasoning_tokens": 2327,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "medium"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.11188,
+          "mean_case_cost_usd": 0.009323333333333333,
+          "priced_cases": 12,
+          "latency_score": 0.14453267247422807,
+          "cost_score": 0.1860385285568768,
+          "composite_score": 76.63904534364438
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "stages": {
+        "extraction": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Extraction · exact source transcription": [
+              50,
+              50
+            ],
+            "Extraction · exact field": [
+              50,
+              50
+            ],
+            "Extraction · grounded exact field": [
+              46,
+              46
+            ],
+            "Extraction · supported exact field": [
+              50,
+              50
+            ],
+            "Extraction · expiry normalization": [
+              11,
+              11
+            ],
+            "Extraction · issuing authority supported": [
+              10,
+              10
+            ],
+            "Extraction · document type observed": [
+              11,
+              11
+            ],
+            "Extraction · Spanish evidence retained": [
+              1,
+              1
+            ],
+            "Extraction · missing field": [
+              4,
+              4
+            ],
+            "Extraction · unreadable field abstention": [
+              1,
+              1
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            56,
+            56
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 8677.0,
+          "p50_ms": 8677.0,
+          "p90_ms": 14553.5,
+          "input_tokens": 44422,
+          "output_tokens": 11706,
+          "reasoning_tokens": 8253,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.276277,
+          "mean_case_cost_usd": 0.023023083333333333,
+          "priced_cases": 12,
+          "latency_score": 0.0,
+          "cost_score": 0.0,
+          "composite_score": 80.0
+        },
+        "fraud_quality": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Fraud and quality · resubmission": [
+              12,
+              12
+            ],
+            "Fraud and quality · correct integrity assessment": [
+              12,
+              12
+            ],
+            "Fraud and quality · unexpected concern": [
+              0,
+              10
+            ],
+            "Fraud and quality · recommendation": [
+              12,
+              12
+            ],
+            "Fraud and quality · expected concern detected": [
+              2,
+              2
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            12,
+            12
+          ],
+          "disposition_accuracy": [
+            12,
+            12
+          ],
+          "median_ms": 11664.5,
+          "p50_ms": 11664.5,
+          "p90_ms": 17371.9,
+          "input_tokens": 53366,
+          "output_tokens": 14402,
+          "reasoning_tokens": 12473,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.34944499999999995,
+          "mean_case_cost_usd": 0.029120416666666663,
+          "priced_cases": 12,
+          "latency_score": 0.08532434983128113,
+          "cost_score": 0.0,
+          "composite_score": 80.8532434983128
+        },
+        "address_verification": {
+          "cases": 12,
+          "eligible": 4,
+          "attempted": 4,
+          "blocked": 0,
+          "available": 4,
+          "metrics": {
+            "Address verification · provider status": [
+              4,
+              4
+            ],
+            "Address verification · reported status": [
+              4,
+              4
+            ],
+            "Address verification · normalized recovered address": [
+              1,
+              1
+            ],
+            "Address verification · lookup disposition": [
+              4,
+              4
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            4,
+            4
+          ],
+          "disposition_accuracy": [
+            4,
+            4
+          ],
+          "median_ms": 3150.5,
+          "p50_ms": 3150.5,
+          "p90_ms": 3806.4,
+          "input_tokens": 3946,
+          "output_tokens": 722,
+          "reasoning_tokens": 441,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 8,
+          "priced_requests": 8,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.020695,
+          "mean_case_cost_usd": 0.00517375,
+          "priced_cases": 4,
+          "latency_score": 0.0,
+          "cost_score": 0.0,
+          "composite_score": 80.0
+        },
+        "validation": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Validation · field agreement": [
+              44,
+              44
+            ],
+            "Validation · reconciliation": [
+              48,
+              48
+            ]
+          },
+          "accuracy": 1.0,
+          "accuracy_count": [
+            44,
+            44
+          ],
+          "disposition_accuracy": null,
+          "median_ms": 4362.5,
+          "p50_ms": 4362.5,
+          "p90_ms": 7071.900000000001,
+          "input_tokens": 11592,
+          "output_tokens": 5616,
+          "reasoning_tokens": 2751,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.11322000000000002,
+          "mean_case_cost_usd": 0.009435,
+          "priced_cases": 12,
+          "latency_score": 0.0,
+          "cost_score": 0.0,
+          "composite_score": 80.0
+        },
+        "decision": {
+          "cases": 12,
+          "eligible": 12,
+          "attempted": 12,
+          "blocked": 0,
+          "available": 12,
+          "metrics": {
+            "Decision · correct disposition": [
+              11,
+              12
+            ],
+            "Decision · false rejection": [
+              0,
+              4
+            ],
+            "Decision · abstention": [
+              5,
+              12
+            ],
+            "Decision · review or additional evidence": [
+              5,
+              12
+            ],
+            "Decision · false acceptance": [
+              0,
+              8
+            ]
+          },
+          "accuracy": 0.9166666666666666,
+          "accuracy_count": [
+            11,
+            12
+          ],
+          "disposition_accuracy": [
+            11,
+            12
+          ],
+          "median_ms": 4550.0,
+          "p50_ms": 4550.0,
+          "p90_ms": 6178.900000000001,
+          "input_tokens": 22330,
+          "output_tokens": 5399,
+          "reasoning_tokens": 3977,
+          "actual_models": [
+            "gpt-5.4-2026-03-05"
+          ],
+          "actual_efforts": [
+            "high"
+          ],
+          "requests_attempted": 12,
+          "priced_requests": 12,
+          "max_output_tokens": [
+            6000
+          ],
+          "known_spend_usd": 0.13681,
+          "mean_case_cost_usd": 0.011400833333333332,
+          "priced_cases": 12,
+          "latency_score": 0.0,
+          "cost_score": 0.0,
+          "composite_score": 73.33333333333333
+        }
+      }
+    }
+  ],
+  "winners": {
+    "extraction": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "cases": 12,
+      "eligible": 12,
+      "attempted": 12,
+      "blocked": 0,
+      "available": 12,
+      "metrics": {
+        "Extraction · exact source transcription": [
+          50,
+          50
+        ],
+        "Extraction · exact field": [
+          50,
+          50
+        ],
+        "Extraction · grounded exact field": [
+          46,
+          46
+        ],
+        "Extraction · supported exact field": [
+          50,
+          50
+        ],
+        "Extraction · expiry normalization": [
+          11,
+          11
+        ],
+        "Extraction · issuing authority supported": [
+          10,
+          10
+        ],
+        "Extraction · document type observed": [
+          11,
+          11
+        ],
+        "Extraction · Spanish evidence retained": [
+          1,
+          1
+        ],
+        "Extraction · missing field": [
+          4,
+          4
+        ],
+        "Extraction · unreadable field abstention": [
+          1,
+          1
+        ]
+      },
+      "accuracy": 1.0,
+      "accuracy_count": [
+        56,
+        56
+      ],
+      "disposition_accuracy": null,
+      "median_ms": 3396.0,
+      "p50_ms": 3396.0,
+      "p90_ms": 4161.8,
+      "input_tokens": 44422,
+      "output_tokens": 6547,
+      "reasoning_tokens": 1115,
+      "actual_models": [
+        "gpt-6-luna"
+      ],
+      "actual_efforts": [
+        "low"
+      ],
+      "requests_attempted": 12,
+      "priced_requests": 12,
+      "max_output_tokens": [
+        6000
+      ],
+      "known_spend_usd": 0.007715699999999999,
+      "mean_case_cost_usd": 0.000642975,
+      "priced_cases": 12,
+      "latency_score": 0.9166115750022767,
+      "cost_score": 1.0,
+      "composite_score": 99.16611575002277
+    },
+    "fraud_quality": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "cases": 12,
+      "eligible": 12,
+      "attempted": 12,
+      "blocked": 0,
+      "available": 12,
+      "metrics": {
+        "Fraud and quality · resubmission": [
+          12,
+          12
+        ],
+        "Fraud and quality · correct integrity assessment": [
+          11,
+          12
+        ],
+        "Fraud and quality · unexpected concern": [
+          1,
+          10
+        ],
+        "Fraud and quality · recommendation": [
+          12,
+          12
+        ],
+        "Fraud and quality · expected concern detected": [
+          2,
+          2
+        ]
+      },
+      "accuracy": 1.0,
+      "accuracy_count": [
+        12,
+        12
+      ],
+      "disposition_accuracy": [
+        12,
+        12
+      ],
+      "median_ms": 2055.0,
+      "p50_ms": 2055.0,
+      "p90_ms": 2575.2000000000003,
+      "input_tokens": 53366,
+      "output_tokens": 2743,
+      "reasoning_tokens": 1001,
+      "actual_models": [
+        "gpt-6-luna"
+      ],
+      "actual_efforts": [
+        "low"
+      ],
+      "requests_attempted": 12,
+      "priced_requests": 12,
+      "max_output_tokens": [
+        6000
+      ],
+      "known_spend_usd": 0.00582682,
+      "mean_case_cost_usd": 0.00048556833333333334,
+      "priced_cases": 12,
+      "latency_score": 1.0,
+      "cost_score": 1.0,
+      "composite_score": 100.0
+    },
+    "address_verification": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "cases": 12,
+      "eligible": 4,
+      "attempted": 4,
+      "blocked": 0,
+      "available": 4,
+      "metrics": {
+        "Address verification · provider status": [
+          4,
+          4
+        ],
+        "Address verification · reported status": [
+          4,
+          4
+        ],
+        "Address verification · normalized recovered address": [
+          1,
+          1
+        ],
+        "Address verification · lookup disposition": [
+          4,
+          4
+        ]
+      },
+      "accuracy": 1.0,
+      "accuracy_count": [
+        4,
+        4
+      ],
+      "disposition_accuracy": [
+        4,
+        4
+      ],
+      "median_ms": 1606.0,
+      "p50_ms": 1606.0,
+      "p90_ms": 1720.5,
+      "input_tokens": 3761,
+      "output_tokens": 288,
+      "reasoning_tokens": 68,
+      "actual_models": [
+        "gpt-6-luna"
+      ],
+      "actual_efforts": [
+        "low"
+      ],
+      "requests_attempted": 8,
+      "priced_requests": 8,
+      "max_output_tokens": [
+        6000
+      ],
+      "known_spend_usd": 0.0005201,
+      "mean_case_cost_usd": 0.000130025,
+      "priced_cases": 4,
+      "latency_score": 1.0,
+      "cost_score": 1.0,
+      "composite_score": 100.0
+    },
+    "validation": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "cases": 12,
+      "eligible": 12,
+      "attempted": 12,
+      "blocked": 0,
+      "available": 12,
+      "metrics": {
+        "Validation · field agreement": [
+          44,
+          44
+        ],
+        "Validation · reconciliation": [
+          48,
+          48
+        ]
+      },
+      "accuracy": 1.0,
+      "accuracy_count": [
+        44,
+        44
+      ],
+      "disposition_accuracy": null,
+      "median_ms": 1928.5,
+      "p50_ms": 1928.5,
+      "p90_ms": 2141.4,
+      "input_tokens": 11592,
+      "output_tokens": 3232,
+      "reasoning_tokens": 376,
+      "actual_models": [
+        "gpt-6-luna"
+      ],
+      "actual_efforts": [
+        "low"
+      ],
+      "requests_attempted": 12,
+      "priced_requests": 12,
+      "max_output_tokens": [
+        6000
+      ],
+      "known_spend_usd": 0.0027752,
+      "mean_case_cost_usd": 0.00023126666666666666,
+      "priced_cases": 12,
+      "latency_score": 1.0,
+      "cost_score": 1.0,
+      "composite_score": 100.0
+    },
+    "decision": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "cases": 12,
+      "eligible": 12,
+      "attempted": 12,
+      "blocked": 0,
+      "available": 12,
+      "metrics": {
+        "Decision · correct disposition": [
+          11,
+          12
+        ],
+        "Decision · false rejection": [
+          0,
+          4
+        ],
+        "Decision · abstention": [
+          5,
+          12
+        ],
+        "Decision · review or additional evidence": [
+          5,
+          12
+        ],
+        "Decision · false acceptance": [
+          0,
+          8
+        ]
+      },
+      "accuracy": 0.9166666666666666,
+      "accuracy_count": [
+        11,
+        12
+      ],
+      "disposition_accuracy": [
+        11,
+        12
+      ],
+      "median_ms": 1256.5,
+      "p50_ms": 1256.5,
+      "p90_ms": 1532.8,
+      "input_tokens": 22330,
+      "output_tokens": 1145,
+      "reasoning_tokens": 150,
+      "actual_models": [
+        "gpt-6-luna"
+      ],
+      "actual_efforts": [
+        "low"
+      ],
+      "requests_attempted": 12,
+      "priced_requests": 12,
+      "max_output_tokens": [
+        6000
+      ],
+      "known_spend_usd": 0.0028055,
+      "mean_case_cost_usd": 0.00023379166666666665,
+      "priced_cases": 12,
+      "latency_score": 1.0,
+      "cost_score": 1.0,
+      "composite_score": 93.33333333333333
+    }
+  }
+}

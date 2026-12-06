@@ -1,0 +1,24 @@
+{
+  "stages": {
+    "extraction": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "fraud_quality": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "address_verification": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "validation": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    "decision": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    }
+  }
+}
