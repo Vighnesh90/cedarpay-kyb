@@ -16,13 +16,13 @@ CedarPay is a fictional payments processor serving about 100 countries. This pro
 
 Merchant onboarding shows verification status, payments capability and next steps. Risk Operations opens the source page for a disputed field, sees the original Spanish passage where available, and can review or reverse a decision. Cite the address standardization example to explain a narrow, reversible record change.
 
-## 4. Five model stages feed one application decision gate
+## 4. Four agents feed a deterministic policy decision
 
-Use the [architecture diagram](../README.md#architecture). Classification, quality, extraction and integrity run in parallel on the source document. Matching uses extracted fields and the submitted record. The address tool receives an approved address from application code. The versioned gate controls activation, resubmission and escalation. Audits feed future evaluations.
+Show CedarLens and CedarGuard examining the source pages independently and in parallel. CedarLocate checks missing address evidence and CedarMatch compares the submitted fields with the available evidence. CedarResolve applies the policy and records the disposition. [Architecture diagram](../README.md#architecture)
 
 ## 5. Evaluate disposition and safety together
 
-Show the current 20-case run, then compare the same four cases with default and high reasoning for the integrity stage. Both GPT-5.4 mini configurations matched all four expected dispositions. Median runtime was 4.77 seconds at the model default and 6.57 seconds with high integrity reasoning. Mean estimated model cost was US$0.00603 and US$0.00736 per case, respectively. This sample supports keeping the model default for the demo. The reports show stage results and denominators. Address-provider responses were simulated.
+Show the highest-scoring CedarLens and CedarGuard configurations, then use their underlying measurements to explain the cost, latency, service reliability, and detection trade-offs. CedarGuard measures visual manipulation using independently labeled receipt images. Show the end-to-end evaluation separately with its disposition counts and provider mode. [CedarGuard evaluation](PHASE2.md)
 
 ## 6. The US scenario targets 9,000 fewer manual reviews weekly
 

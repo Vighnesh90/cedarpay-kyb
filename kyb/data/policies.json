@@ -1,8 +1,6 @@
 {
-  "version": "US-KYB-1.5",
+  "version": "US-KYB-2.0",
   "country": "US",
-  "minimum_quality": 3,
-  "review_risk": ["medium", "high"],
   "audit_rate": 0.01,
   "correctable_fields": ["address"],
   "document_headings": {
@@ -22,6 +20,7 @@
   "requirements": {
     "Business registration": {
       "id": "US-REG-01",
+      "jurisdictions": ["US"],
       "types": ["registration_certificate", "incorporation_certificate", "articles_of_incorporation"],
       "issuers": ["Cedar State Business Registry"],
       "fields": ["legal_name", "registration_number", "address", "expiry_date"],
@@ -31,7 +30,8 @@
     },
     "Business address": {
       "id": "US-ADDR-01",
-      "types": ["address_evidence"],
+      "jurisdictions": ["US"],
+      "types": ["address_evidence", "utility_document"],
       "issuers": ["Cedar State Business Registry", "Harbor Municipal Utilities"],
       "fields": ["legal_name", "registration_number", "address", "expiry_date"],
       "identifier_patterns": {"registration_number": "\\bCS-[0-9]{5}\\b"},

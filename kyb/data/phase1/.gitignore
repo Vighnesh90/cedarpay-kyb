@@ -1,0 +1,2 @@
+# Preserve frozen sources locally. The manifest records their provenance and hashes.
+snapshots/

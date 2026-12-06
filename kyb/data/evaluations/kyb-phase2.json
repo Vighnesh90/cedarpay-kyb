@@ -1,0 +1,1792 @@
+{
+  "status": "completed",
+  "recommendation": {
+    "model": "gpt-6.1-terra",
+    "reasoning": "none",
+    "overall_score": 68.73540322078519,
+    "critical_failures": 33,
+    "state": "review_required",
+    "rationale": "Highest measured composite after the cost-coverage retest. Review missed manipulation and false flags before routing."
+  },
+  "created_utc": "2026-12-06T10:44:50+00:00",
+  "operating_conditions": {
+    "workers": 33,
+    "max_sdk_retries": 0,
+    "service_tier": "Standard",
+    "methodology": "Run one attempt and retry once after a timeout, connection error, rate limit, or transient server error. A repeat after an output-token-limit response uses the same allowance and the preconfigured higher cap. Grade the final returned answer, include both attempts and the retry delay in measured latency, and retain all known charges with separate coverage for unpriced requests. Answer accuracy considers gradable answers. Model-selection accuracy and task success retain all applicable cases, including service and model-output failures.",
+    "schedule": "Rotating candidates with a bounded cross-document window."
+  },
+  "scoring": {
+    "accuracy": 0.8,
+    "latency": 0.1,
+    "cost": 0.1,
+    "p50": 0.75,
+    "p90": 0.25,
+    "accuracy_method": "Equal weight for correct detection in each independently labelled class."
+  },
+  "configurations": [
+    {
+      "model": "gpt-6-luna",
+      "reasoning": "none",
+      "rank": 4,
+      "scores": {
+        "accuracy": 51.0,
+        "latency": 100.0,
+        "cost": 100.0,
+        "overall": 60.800000000000004
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 8,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 43,
+          "documents": 50
+        },
+        "missed_manipulation": 42,
+        "false_tampering_flags": 3
+      },
+      "measurements": {
+        "p50_seconds": 1.726,
+        "p90_seconds": 2.2641,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 70.89,
+        "average_reasoning_tokens": 0,
+        "average_cost_usd": 0.000240119,
+        "known_average_cost_usd": 0.00024011900000000006,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 51,
+        "incorrect_answers": 49,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 51.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 51.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 16.0,
+        "unmanipulated_detection_rate": 86.0,
+        "missed_manipulation_rate": 84.0,
+        "false_tampering_flag_rate": 6.0,
+        "unable_to_assess": 4,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "rank": 11,
+      "scores": {
+        "accuracy": 40.0,
+        "latency": 83.63113484946479,
+        "cost": 99.11049771572469,
+        "overall": 50.27416325651895
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 4,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 36,
+          "documents": 50
+        },
+        "missed_manipulation": 46,
+        "false_tampering_flags": 14
+      },
+      "measurements": {
+        "p50_seconds": 2.4299999999999997,
+        "p90_seconds": 3.6892000000000005,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 198.54,
+        "average_reasoning_tokens": 123.14,
+        "average_cost_usd": 0.000303944,
+        "known_average_cost_usd": 0.00030394400000000006,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 40,
+        "incorrect_answers": 60,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 40.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 40.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 8.0,
+        "unmanipulated_detection_rate": 72.0,
+        "missed_manipulation_rate": 92.0,
+        "false_tampering_flag_rate": 28.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "reasoning": "medium",
+      "rank": 9,
+      "scores": {
+        "accuracy": 46.0,
+        "latency": 69.03894728687888,
+        "cost": 98.57686602806466,
+        "overall": 53.56158133149436
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 8,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 38,
+          "documents": 50
+        },
+        "missed_manipulation": 42,
+        "false_tampering_flags": 10
+      },
+      "measurements": {
+        "p50_seconds": 2.9699999999999998,
+        "p90_seconds": 5.776800000000004,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 275.12,
+        "average_reasoning_tokens": 199.54,
+        "average_cost_usd": 0.000342234,
+        "known_average_cost_usd": 0.00034223399999999996,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 46,
+        "incorrect_answers": 54,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 46.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 46.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 16.0,
+        "unmanipulated_detection_rate": 76.0,
+        "missed_manipulation_rate": 84.0,
+        "false_tampering_flag_rate": 20.0,
+        "unable_to_assess": 2,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "reasoning": "high",
+      "rank": 10,
+      "scores": {
+        "accuracy": 44.0,
+        "latency": 67.17292375871632,
+        "cost": 98.03842621994909,
+        "overall": 51.72113499786655
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 6,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 38,
+          "documents": 50
+        },
+        "missed_manipulation": 44,
+        "false_tampering_flags": 12
+      },
+      "measurements": {
+        "p50_seconds": 2.944,
+        "p90_seconds": 6.930600000000005,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 352.39,
+        "average_reasoning_tokens": 279.61,
+        "average_cost_usd": 0.00038086900000000004,
+        "known_average_cost_usd": 0.000380869,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 44,
+        "incorrect_answers": 56,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 44.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 44.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 12.0,
+        "unmanipulated_detection_rate": 76.0,
+        "missed_manipulation_rate": 88.0,
+        "false_tampering_flag_rate": 24.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "reasoning": "none",
+      "rank": 1,
+      "scores": {
+        "accuracy": 63.0,
+        "latency": 86.07716349002699,
+        "cost": 97.2768687178248,
+        "overall": 68.73540322078519
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 17,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 46,
+          "documents": 50
+        },
+        "missed_manipulation": 33,
+        "false_tampering_flags": 4
+      },
+      "measurements": {
+        "p50_seconds": 2.331,
+        "p90_seconds": 3.4184,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 2024.87,
+        "average_output_tokens": 62.48,
+        "average_reasoning_tokens": 0,
+        "average_cost_usd": 0.0004355135,
+        "known_average_cost_usd": 0.0004355135000000001,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 63,
+        "incorrect_answers": 37,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 63.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 63.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 34.0,
+        "unmanipulated_detection_rate": 92.0,
+        "missed_manipulation_rate": 66.0,
+        "false_tampering_flag_rate": 8.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "rank": 5,
+      "scores": {
+        "accuracy": 55.0,
+        "latency": 84.92427580006117,
+        "cost": 68.30304426495059,
+        "overall": 59.32273200650118
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 11,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 44,
+          "documents": 50
+        },
+        "missed_manipulation": 39,
+        "false_tampering_flags": 6
+      },
+      "measurements": {
+        "p50_seconds": 2.3455,
+        "p90_seconds": 3.846100000000001,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 93.55,
+        "average_reasoning_tokens": 37.27,
+        "average_cost_usd": 0.00251449,
+        "known_average_cost_usd": 0.0025144900000000007,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 55,
+        "incorrect_answers": 45,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 55.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 55.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 22.0,
+        "unmanipulated_detection_rate": 88.0,
+        "missed_manipulation_rate": 78.0,
+        "false_tampering_flag_rate": 12.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium",
+      "rank": 6,
+      "scores": {
+        "accuracy": 55.0,
+        "latency": 74.58593847766906,
+        "cost": 63.242671692755245,
+        "overall": 57.78286101704243
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 10,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 45,
+          "documents": 50
+        },
+        "missed_manipulation": 40,
+        "false_tampering_flags": 5
+      },
+      "measurements": {
+        "p50_seconds": 2.644,
+        "p90_seconds": 6.109600000000013,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 166.17,
+        "average_reasoning_tokens": 109.91,
+        "average_cost_usd": 0.00287759,
+        "known_average_cost_usd": 0.0028775899999999997,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 55,
+        "incorrect_answers": 45,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 55.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 55.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 20.0,
+        "unmanipulated_detection_rate": 90.0,
+        "missed_manipulation_rate": 80.0,
+        "false_tampering_flag_rate": 10.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "reasoning": "high",
+      "rank": 7,
+      "scores": {
+        "accuracy": 59.0,
+        "latency": 27.88498280473825,
+        "cost": 47.53614487131729,
+        "overall": 54.742112767605555
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 13,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 46,
+          "documents": 50
+        },
+        "missed_manipulation": 37,
+        "false_tampering_flags": 4
+      },
+      "measurements": {
+        "p50_seconds": 4.192,
+        "p90_seconds": 14.472200000000004,
+        "average_input_tokens": 2046.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 391.57,
+        "average_reasoning_tokens": 332.28,
+        "average_cost_usd": 0.00400459,
+        "known_average_cost_usd": 0.00400459,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 59,
+        "incorrect_answers": 41,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 59.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 59.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 26.0,
+        "unmanipulated_detection_rate": 92.0,
+        "missed_manipulation_rate": 74.0,
+        "false_tampering_flag_rate": 8.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": "low",
+      "rank": 3,
+      "scores": {
+        "accuracy": 65.0,
+        "latency": 73.52656201245415,
+        "cost": 28.54908624109644,
+        "overall": 62.207564825355064
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 27,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 38,
+          "documents": 50
+        },
+        "missed_manipulation": 23,
+        "false_tampering_flags": 12
+      },
+      "measurements": {
+        "p50_seconds": 2.906,
+        "p90_seconds": 4.182500000000002,
+        "average_input_tokens": 2096.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 117.35,
+        "average_reasoning_tokens": 0.68,
+        "average_cost_usd": 0.00536698,
+        "known_average_cost_usd": 0.005366979999999999,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 65,
+        "incorrect_answers": 35,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 65.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 65.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 54.0,
+        "unmanipulated_detection_rate": 76.0,
+        "missed_manipulation_rate": 46.0,
+        "false_tampering_flag_rate": 24.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": "medium",
+      "rank": 2,
+      "scores": {
+        "accuracy": 69.0,
+        "latency": 72.41183241353971,
+        "cost": 20.95225592133971,
+        "overall": 64.53640883348794
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 30,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 39,
+          "documents": 50
+        },
+        "missed_manipulation": 20,
+        "false_tampering_flags": 10
+      },
+      "measurements": {
+        "p50_seconds": 2.9109999999999996,
+        "p90_seconds": 4.680200000000001,
+        "average_input_tokens": 2096.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 171.86,
+        "average_reasoning_tokens": 48.16,
+        "average_cost_usd": 0.00591208,
+        "known_average_cost_usd": 0.005912080000000001,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 69,
+        "incorrect_answers": 31,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 69.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 69.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 60.0,
+        "unmanipulated_detection_rate": 78.0,
+        "missed_manipulation_rate": 40.0,
+        "false_tampering_flag_rate": 20.0,
+        "unable_to_assess": 1,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "reasoning": "high",
+      "rank": 8,
+      "scores": {
+        "accuracy": 66.0,
+        "latency": 9.391100990326095,
+        "cost": 0.0,
+        "overall": 53.739110099032615
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 30,
+          "documents": 50
+        },
+        "unmanipulated": {
+          "correct": 36,
+          "documents": 50
+        },
+        "missed_manipulation": 20,
+        "false_tampering_flags": 14
+      },
+      "measurements": {
+        "p50_seconds": 5.6515,
+        "p90_seconds": 9.886300000000002,
+        "average_input_tokens": 2096.74,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 322.2,
+        "average_reasoning_tokens": 197.84,
+        "average_cost_usd": 0.00741548,
+        "known_average_cost_usd": 0.007415479999999999,
+        "attempted_documents": 100,
+        "expected_documents": 100,
+        "priced_documents": 100,
+        "retries": 0,
+        "total_cases": 100,
+        "gradable_answers": 100,
+        "correct_answers": 66,
+        "incorrect_answers": 34,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 66.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 66.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 60.0,
+        "unmanipulated_detection_rate": 72.0,
+        "missed_manipulation_rate": 40.0,
+        "false_tampering_flag_rate": 28.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 100
+      }
+    }
+  ],
+  "dataset": {
+    "name": "Find it again! (ICDAR 2023)",
+    "dataset_version": "findit2-2025-10-16-cedarguard-v1",
+    "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+    "manifest_sha256": "c86ffa39316dfc66960567eaaa563000f1ff1e561e3ed8f49655627093db7b7e",
+    "cases": [
+      {
+        "id": "CG-000752DC701A",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-01AF26501405",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-01D8D9967ACB",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-023371544413",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0313D5407C8C",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-031B5B5CB344",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-036244CC9351",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-03637D17746D",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-03D9D6150C50",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-03F356C5D5FF",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-047B29407FC1",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0492799A258F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-04B4CE509CF5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-071EDEB34B1F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-08484F843C67",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-08FA1F8A8BBD",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-09EF6BB2D1DF",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-0A4D0D89DD92",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0B1FD905421C",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0BB98EF29C8F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0CCCF4445EA3",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0EE2D266C1F5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0F4E7AAABD87",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0FA9F7E484DD",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0FD2E64FBCB5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0FF66E69E563",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-107037C913E3",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-108CB33EC154",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-10B9FFB0EAE8",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1209442C45D7",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-121EDDFEAA30",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1265007EBD8D",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1417D65B4128",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-149F9BF6E643",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-14DC2D9AE203",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-155D9D52F73E",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1678F153F50B",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-16B8CF6096AF",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1772355C31DE",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-17AC34EB8C3D",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-17F52CCAAC0F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1A4E775DB4F6",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-1ACFD2636AB5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1B121AE33B80",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1B15C86A6594",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1B22A16C371A",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-1C79468139D5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-2085C0E94E99",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-227AFBB97E72",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-2370B845F713",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-30B313902DE9",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-30DB2AB68BA2",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-3506195026FA",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-384BA858477D",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-38AA162BAC5C",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-38F1BD937054",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-38FC5CEC65EC",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-3951C94091BC",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-3EEE77E2C175",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-403643A1B292",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-428427F15A14",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-438FCF3342A1",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-46407C1771E7",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-480E5672B21F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-507997271EAD",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-50B952FEC452",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-52D022B732F0",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-52FDF8486881",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-55DF4DB3EB2F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-5B29CF19E8B2",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-63E094829FA9",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-645A9C9F6568",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-6617E774D896",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-66867B078BD2",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-6933FA45C3FE",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-6C283781C7DF",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-6C6973A8EC39",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-771F28232EC4",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-7E506049116F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-8C7C6E6667EE",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-8E9C73F19C26",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-94829D7EBBF5",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-9DC78658B711",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-A6568F06B82E",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-AC54E471B0A6",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-B12C18949144",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-B6D71B60AB3A",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-BA834FD87F3C",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-C39F776467E9",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-C470B741110F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-C4D4922A5825",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-C855AE264EB0",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-C981A6EF6626",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-D05323C91281",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-D95183CEB52F",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-EA1C2E08F566",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-EBE9D66E34D6",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-EC5D0F1B489A",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-F5EC1D92DC63",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-FE596651569E",
+        "split": "development",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-07F28BCA04AF",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-08B0B72AC8CC",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-095877F3F8B1",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0ADA4F4EA993",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0BD0C19EB885",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-0F62DDF984CE",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-121587B46722",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-1BA9C032927D",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-24408AFF7514",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-2886D85CEF43",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-382FC3C368F1",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-3BDC3DAF5DC2",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-3E6A98C0DB8D",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-42CD1C00A287",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-4BEEDBF08C9F",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-52333A09E52D",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-59624009E523",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-70CD61197336",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      },
+      {
+        "id": "CG-7F9D4385D1EB",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": true
+      },
+      {
+        "id": "CG-875DDE4DBBAA",
+        "split": "holdout",
+        "source_type": "real_world",
+        "dataset_name": "Find it again! (ICDAR 2023)",
+        "source_url": "https://l3i-share.univ-lr.fr/2023Finditagain/",
+        "manipulated": false
+      }
+    ]
+  },
+  "holdout": {
+    "status": "completed",
+    "configuration": {
+      "model": "gpt-6.1-terra",
+      "reasoning": "none",
+      "rank": null,
+      "scores": {
+        "accuracy": 70.0,
+        "latency": null,
+        "cost": null,
+        "overall": null
+      },
+      "accuracy": {
+        "manipulated": {
+          "correct": 5,
+          "documents": 10
+        },
+        "unmanipulated": {
+          "correct": 9,
+          "documents": 10
+        },
+        "missed_manipulation": 5,
+        "false_tampering_flags": 1
+      },
+      "measurements": {
+        "p50_seconds": 2.4215,
+        "p90_seconds": 3.7819000000000003,
+        "average_input_tokens": 1678.9,
+        "average_cached_tokens": 0,
+        "average_output_tokens": 74.5,
+        "average_reasoning_tokens": 0,
+        "average_cost_usd": 0.0020514,
+        "known_average_cost_usd": 0.0020513999999999997,
+        "attempted_documents": 20,
+        "expected_documents": 20,
+        "priced_documents": 20,
+        "retries": 0,
+        "total_cases": 20,
+        "gradable_answers": 20,
+        "correct_answers": 14,
+        "incorrect_answers": 6,
+        "service_failures": 0,
+        "invalid_responses": 0,
+        "retried_cases": 0,
+        "recovered_cases": 0,
+        "answer_accuracy": 70.0,
+        "service_failure_rate": 0.0,
+        "overall_task_success_rate": 70.0,
+        "retry_rate": 0.0,
+        "retry_recovery_rate": null,
+        "manipulated_detection_rate": 50.0,
+        "unmanipulated_detection_rate": 90.0,
+        "missed_manipulation_rate": 50.0,
+        "false_tampering_flag_rate": 10.0,
+        "unable_to_assess": 0,
+        "failed_responses": 0,
+        "usable_responses": 20
+      }
+    }
+  },
+  "ranking_status": "provisional",
+  "measured_case_ids": [
+    "CG-000752DC701A",
+    "CG-01AF26501405",
+    "CG-01D8D9967ACB",
+    "CG-023371544413",
+    "CG-0313D5407C8C",
+    "CG-031B5B5CB344",
+    "CG-036244CC9351",
+    "CG-03637D17746D",
+    "CG-03D9D6150C50",
+    "CG-03F356C5D5FF",
+    "CG-047B29407FC1",
+    "CG-0492799A258F",
+    "CG-04B4CE509CF5",
+    "CG-071EDEB34B1F",
+    "CG-08484F843C67",
+    "CG-08FA1F8A8BBD",
+    "CG-09EF6BB2D1DF",
+    "CG-0A4D0D89DD92",
+    "CG-0B1FD905421C",
+    "CG-0BB98EF29C8F",
+    "CG-0CCCF4445EA3",
+    "CG-0EE2D266C1F5",
+    "CG-0F4E7AAABD87",
+    "CG-0FA9F7E484DD",
+    "CG-0FD2E64FBCB5",
+    "CG-0FF66E69E563",
+    "CG-107037C913E3",
+    "CG-108CB33EC154",
+    "CG-10B9FFB0EAE8",
+    "CG-1209442C45D7",
+    "CG-121EDDFEAA30",
+    "CG-1265007EBD8D",
+    "CG-1417D65B4128",
+    "CG-149F9BF6E643",
+    "CG-14DC2D9AE203",
+    "CG-155D9D52F73E",
+    "CG-1678F153F50B",
+    "CG-16B8CF6096AF",
+    "CG-1772355C31DE",
+    "CG-17AC34EB8C3D",
+    "CG-17F52CCAAC0F",
+    "CG-1A4E775DB4F6",
+    "CG-1ACFD2636AB5",
+    "CG-1B121AE33B80",
+    "CG-1B15C86A6594",
+    "CG-1B22A16C371A",
+    "CG-1C79468139D5",
+    "CG-2085C0E94E99",
+    "CG-227AFBB97E72",
+    "CG-2370B845F713",
+    "CG-30B313902DE9",
+    "CG-30DB2AB68BA2",
+    "CG-3506195026FA",
+    "CG-384BA858477D",
+    "CG-38AA162BAC5C",
+    "CG-38F1BD937054",
+    "CG-38FC5CEC65EC",
+    "CG-3951C94091BC",
+    "CG-3EEE77E2C175",
+    "CG-403643A1B292",
+    "CG-428427F15A14",
+    "CG-438FCF3342A1",
+    "CG-46407C1771E7",
+    "CG-480E5672B21F",
+    "CG-507997271EAD",
+    "CG-50B952FEC452",
+    "CG-52D022B732F0",
+    "CG-52FDF8486881",
+    "CG-55DF4DB3EB2F",
+    "CG-5B29CF19E8B2",
+    "CG-63E094829FA9",
+    "CG-645A9C9F6568",
+    "CG-6617E774D896",
+    "CG-66867B078BD2",
+    "CG-6933FA45C3FE",
+    "CG-6C283781C7DF",
+    "CG-6C6973A8EC39",
+    "CG-771F28232EC4",
+    "CG-7E506049116F",
+    "CG-8C7C6E6667EE",
+    "CG-8E9C73F19C26",
+    "CG-94829D7EBBF5",
+    "CG-9DC78658B711",
+    "CG-A6568F06B82E",
+    "CG-AC54E471B0A6",
+    "CG-B12C18949144",
+    "CG-B6D71B60AB3A",
+    "CG-BA834FD87F3C",
+    "CG-C39F776467E9",
+    "CG-C470B741110F",
+    "CG-C4D4922A5825",
+    "CG-C855AE264EB0",
+    "CG-C981A6EF6626",
+    "CG-D05323C91281",
+    "CG-D95183CEB52F",
+    "CG-EA1C2E08F566",
+    "CG-EBE9D66E34D6",
+    "CG-EC5D0F1B489A",
+    "CG-F5EC1D92DC63",
+    "CG-FE596651569E"
+  ],
+  "retest": {
+    "original_documents_per_window": 3,
+    "retest_documents_per_window": 33,
+    "latency_context": "The retest used the same worker ceiling with fewer configurations in each window. The request cohort and timing may differ from the original comparison."
+  }
+}

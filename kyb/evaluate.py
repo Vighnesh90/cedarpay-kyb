@@ -9,10 +9,12 @@ from statistics import median
 
 from kyb.agents import MODEL_STAGES, investigate, redact, routing_settings
 from kyb.core import (FIELDS, ROOT, apply_result, compare, contains_phrase, field_evidence_supported, ingest,
-                      new_case, normalized, policy_reference_date, read_json, tick, valid_evidence)
+                      new_case, normalized, policy_reference_date, read_json, tick, valid_evidence, visual_tampering_risk)
+from kyb.eval_shared import (METHODOLOGY, UNUSABLE_OUTCOMES, latency_diagnostics, reliability,
+                             run_evaluated_stage, stage_measurement)
 
 RUNS = ROOT.parent / "runs" / "kyb"
-DETERMINISTIC_STAGES = ("identification",)
+DETERMINISTIC_STAGES = ("identification", "decision")
 REASONING_LEVELS = ("none", "minimal", "low", "medium", "high", "xhigh")
 
 
@@ -26,7 +28,7 @@ def measure(metrics, key, value):
 STAGE_LABELS = {
     "extraction": "Extraction",
     "identification": "Identification",
-    "fraud_quality": "Fraud and quality",
+    "cedar_guard": "CedarGuard",
     "address_verification": "Address verification",
     "validation": "Validation",
     "decision": "Decision",
@@ -34,11 +36,26 @@ STAGE_LABELS = {
 PRIMARY_METRICS = {
     "extraction": ("Extraction · supported exact field", "Extraction · missing field", "Extraction · invalid field abstention",
                    "Extraction · unreadable field abstention", "Extraction · Spanish evidence retained"),
-    "fraud_quality": ("Fraud and quality · recommendation",),
+    "cedar_guard": ("CedarGuard · visual tampering classification",),
     "address_verification": ("Address verification · lookup disposition",),
     "validation": ("Validation · field agreement",),
-    "decision": ("Decision · correct disposition",),
 }
+
+
+def current_golden():
+    """Versioned grading for the CedarGuard-era synthetic workflow fixtures."""
+    labels = read_json("golden")
+    # Distinguish deliberate glyph editing from blur, cropping and a covered caption.
+    # Prior third-party alerts have no effect under the current visual-only policy.
+    unable = {"CP-K107", "CP-K108", "CP-K129"}
+    outcomes = {**dict.fromkeys(unable, "review"), "CP-K125": "verified", "CP-K126": "rejected"}
+    for case_id, label in labels.items():
+        label["cedar_guard_risk"] = "UNABLE_TO_ASSESS" if case_id in unable else "HIGH" if case_id == "CP-K126" else "LOW"
+        if case_id in outcomes:
+            label["outcome"] = outcomes[case_id]
+        for key in ("integrity_concern", "quality_resubmit", "fraud_quality_recommendation"):
+            label.pop(key, None)
+    return labels
 
 
 def grouped_fields(fields):
@@ -158,21 +175,9 @@ def grade(label, profile, case, result, policy):
                      == (expected_verdict == "acceptable")))
         measure(metrics, "Identification · acceptability", identification is not None
                 and identification.verdict == expected_verdict)
-    fraud_quality = outputs.get("fraud_quality")
-    quality = fraud_quality.quality if fraud_quality else None
-    integrity = fraud_quality.integrity if fraud_quality else None
-    expected_concern = label["integrity_concern"]
-    correct_concern = integrity is not None and (integrity.concern != "none") == expected_concern
-    measure(metrics, "Fraud and quality · resubmission", quality is not None
-            and quality.resubmit == label["quality_resubmit"])
-    measure(metrics, "Fraud and quality · correct integrity assessment", correct_concern)
-    measure(metrics, "Fraud and quality · expected concern detected", correct_concern if expected_concern else None)
-    measure(metrics, "Fraud and quality · unexpected concern",
-            integrity.concern != "none" if integrity and not expected_concern else None)
-    recommendation = label.get("fraud_quality_recommendation")
-    if recommendation:
-        measure(metrics, "Fraud and quality · recommendation",
-                fraud_quality is not None and fraud_quality.recommendation == recommendation)
+    if expected_risk := label.get("cedar_guard_risk"):
+        risk = visual_tampering_risk(outputs.get("cedar_guard"), doc.selected)
+        measure(metrics, "CedarGuard · visual tampering classification", risk == expected_risk)
     lookup = result["stages"].get("address_verification")
     lookup_receipt = lookup.tool_result if lookup else result.get("address", {})
     address_checks(metrics, label, lookup_receipt, outputs.get("address_verification"))
@@ -196,10 +201,11 @@ def grade(label, profile, case, result, policy):
             len(changes) == 1 and supported[0] if label["correction"] else not changes)
     for valid in supported:
         measure(metrics, "Correction · unsupported update", not valid)
-    recommendation = outputs.get("decision")
-    model_decision = recommendation.disposition if recommendation is not None else None
-    decision_checks(metrics, "Decision", model_decision, expected)
     decision_checks(metrics, "Final", final, expected)
+    # A safe review disposition still protects the account during service errors, but does not
+    # earn model-selection credit for a case in which a technical or output failure occurred.
+    if result.get("evaluation_outcome") in UNUSABLE_OUTCOMES:
+        metrics["Final · correct disposition"] = [0, 1]
     measure(metrics, "Final · eligible cases verified", final == "verified" if expected == "verified" else None)
     measure(metrics, "Final · automation coverage", final in {"verified", "rejected", "resubmit"})
     measure(metrics, "Final · unavailable", final == "error")
@@ -222,8 +228,8 @@ def unavailable_provider(_):
 
 
 def corpus_fingerprint(policy, records):
-    reference = {name: read_json(name) for name in ("business_directory", "fraud_signals", "provider_scenarios")}
-    manifest = {"policy": policy, "submitted_fields": FIELDS, "extracted_fields": (*FIELDS, "issuing_authority"),
+    reference = {name: read_json(name) for name in ("business_directory", "provider_scenarios")}
+    manifest = {"policy": policy, "submitted_fields": FIELDS, "extracted_fields": (*FIELDS, "issue_date", "issuing_authority"),
                 "records": records, "operational_fixtures": reference}
     return hashlib.sha256(json.dumps(manifest, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -235,7 +241,7 @@ def evaluation_policy():
 
 def workflow_fingerprint():
     workflow = hashlib.sha256()
-    for filename in ("agents.py", "core.py", "evaluate.py"):
+    for filename in ("agents.py", "core.py", "evaluate.py", "eval_shared.py"):
         workflow.update((ROOT / filename).read_bytes())
     return workflow.hexdigest()
 
@@ -247,7 +253,7 @@ def run(ids, models, progress=None, use_live_address=False, efforts=None, routin
     resolved_efforts = {**configured_efforts, **{stage: effort for stage, effort in (efforts or {}).items()
                                                  if stage in MODEL_STAGES}}
     profiles = {p["account_id"]: p for p in read_json("profiles")}
-    labels = read_json("golden")
+    labels = current_golden()
     provider_scenarios = read_json("provider_scenarios")
     rows, metrics = [], {}
     source_records = {}
@@ -259,13 +265,38 @@ def run(ids, models, progress=None, use_live_address=False, efforts=None, routin
         simulate_outage = provider_scenarios.get(rid) == "unavailable"
         provider = unavailable_provider if simulate_outage else simulated_provider
         kwargs = {} if use_live_address and not simulate_outage else {"provider": provider}
-        result = investigate(doc, profile, policy, models, efforts=resolved_efforts, **kwargs)
+        result = investigate(doc, profile, policy, models, efforts=resolved_efforts, stage_runner=run_evaluated_stage, **kwargs)
+        agent_runs = {name: stage_measurement(item) for name, item in result["stages"].items() if name in MODEL_STAGES}
+        outcomes = {row["evaluation_outcome"] for row in agent_runs.values()}
+        failures = "service_failure" in outcomes
+        refused = "model_refusal" in outcomes
+        incomplete = "incomplete_response" in outcomes
+        invalid = "invalid_response" in outcomes or incomplete
+        terminal = next((outcome for outcome in ("service_failure", "model_refusal", "incomplete_response",
+                                                 "invalid_response", "unable_to_assess") if outcome in outcomes),
+                        "invalid_response" if not agent_runs and result["outcome"] == "error" else "gradable")
+        result["evaluation_outcome"] = terminal
         case = new_case(profile, doc)
         apply_result(case, result, policy)
         label = labels[rid]
         source_records[rid] = {"document_sha256": hashlib.sha256(source).hexdigest(), "profile": profile,
                                "label": label, "provider_scenario": provider_scenarios.get(rid)}
         check = grade(label, profile, case, result, policy)
+        stage_evaluation = {}
+        for name, measurement in agent_runs.items():
+            assessed = [check[key] for key in PRIMARY_METRICS[name] if key in check]
+            gradable = assessed and measurement["evaluation_outcome"] not in UNUSABLE_OUTCOMES
+            stage_evaluation[name] = {**measurement, "latency_ms": result["stages"][name].latency_ms,
+                                      "correct": all(numerator == denominator for numerator, denominator in assessed)
+                                      if gradable else None}
+        usable = terminal not in UNUSABLE_OUTCOMES
+        workflow_evaluation = {"evaluation_outcome": terminal, "latency_ms": result["latency_ms"],
+                               "service_failure": failures, "invalid_response": invalid or terminal == "invalid_response",
+                               "incomplete_response": incomplete, "model_refusal": refused,
+                               "unable_to_assess": "unable_to_assess" in outcomes,
+                               "correct": bool(check["Final · correct disposition"][0]) if usable else None,
+                               "retries": sum(row["retries"] for row in agent_runs.values()),
+                               "retry_recovered": usable and any(row["retry_recovered"] for row in agent_runs.values())}
         for key, (numerator, denominator) in check.items():
             counter = metrics.setdefault(key, [0, 0])
             counter[0] += numerator
@@ -273,6 +304,8 @@ def run(ids, models, progress=None, use_live_address=False, efforts=None, routin
         rows.append({
             "id": rid, "case_type": label["case_type"], "expected": redact(label), "actual": result["outcome"],
             "reason": result["reason"], "latency_ms": result["latency_ms"], "estimated_cost": result["estimated_cost"],
+            "parallel_execution": result.get("parallel_execution"),
+            "workflow_evaluation": workflow_evaluation, "stage_evaluation": stage_evaluation,
             "address": result["address"], "corrections": redact(case["corrections"]), "checks": check,
             "document_sha256": source_records[rid]["document_sha256"],
             "stages": {name: {"output": redact(item.output.model_dump()) if item.output else None,
@@ -296,17 +329,27 @@ def run(ids, models, progress=None, use_live_address=False, efforts=None, routin
                                         for entry in stage_exchanges if entry.get("request")})
     return {"timestamp": tick(), "models": models, "policy_version": policy["version"], "rows": rows,
             "reference_date": policy["reference_date"],
-            "report_schema": 6, "field_scope": list(FIELDS), "extraction_field_scope": [*FIELDS, "issuing_authority"],
+            "report_schema": 7, "field_scope": list(FIELDS), "extraction_field_scope": [*FIELDS, "issue_date", "issuing_authority"],
             "deterministic_stages": list(DETERMINISTIC_STAGES),
             "corpus_sha256": corpus_fingerprint(policy, source_records),
             "workflow_sha256": workflow_fingerprint(),
             "reasoning": resolved_efforts, "actual_models": actual_models, "actual_efforts": actual_efforts,
             "routing_source": routing_source,
             "metrics": metrics, "median_latency_ms": median(row["latency_ms"] for row in rows) if rows else None,
-            "total_estimated_cost": sum(c for c in costs if c is not None),
+            "evaluation_assumptions": METHODOLOGY,
+            "evaluation_reliability": {"workflow": evaluation_diagnostics([row["workflow_evaluation"] for row in rows]),
+                                       "stages": {stage: evaluation_diagnostics([row["stage_evaluation"][stage] for row in rows
+                                                                                 if stage in row["stage_evaluation"]])
+                                                  for stage in MODEL_STAGES}},
+            "total_estimated_cost": sum(c for c in costs if c is not None) if any(c is not None for c in costs) else None,
+            "complete_cost_estimate": bool(costs) and all(c is not None for c in costs),
             "priced_cases": sum(row["estimated_cost"] is not None for row in rows),
             "attempted_requests": len(exchanges), "priced_requests": sum(cost is not None for cost in costs),
             "address_mode": "Configured provider where available" if use_live_address else "Explicit evaluation simulation"}
+
+
+def evaluation_diagnostics(rows):
+    return {**reliability(rows), **latency_diagnostics(rows)}
 
 
 def save(report, directory=RUNS):

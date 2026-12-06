@@ -1,0 +1,1021 @@
+{
+  "dataset_version": "cedarpay-agent1-v1.0.0",
+  "assessment_date": "2026-12-06",
+  "scope": "Frozen Agent 1 corpus: original public documents, genuine organization registry data rendered as PDFs, and synthetic edge coverage.",
+  "splitting": "Three genuine holdout cases preassigned by distinct business source and complexity before candidate inference.",
+  "cases": [
+    {
+      "id": "ch-amazon-ad01",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/03223028/filing-history/MzE5NjczMTIyMWFkaXF6a2N4/document",
+      "revision": "MzE5NjczMTIyMWFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-amazon-ad01.pdf",
+      "sha256": "f2ad652f3c8dd83ed8240aeada9137fd4c45d026b53e55d28b4f5c2faa582b54",
+      "source_sha256": "f2ad652f3c8dd83ed8240aeada9137fd4c45d026b53e55d28b4f5c2faa582b54",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [],
+      "notes": "Complete filed AD01 change-of-registered-office form. The electronic filing date is not graded as a document issue date.",
+      "extraction": {
+        "legal_name": "AMAZON UK SERVICES LTD.",
+        "registration_number": "03223028",
+        "address": "1 PRINCIPAL PLACE WORSHIP STREET LONDON EC2A 2FA",
+        "expiry_date": null,
+        "issuing_authority": "Companies House"
+      },
+      "classification": {
+        "document_type": "address_evidence",
+        "issuing_authority": "Companies House",
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-efiling-ad01",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/06425086/filing-history/MzE0MzM5MzgyM2FkaXF6a2N4/document",
+      "revision": "MzE0MzM5MzgyM2FkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-efiling-ad01.pdf",
+      "sha256": "1aec75258bff2be10e438942caeadd34b9a62a60a2bae877fcae01a80721f0ba",
+      "source_sha256": "1aec75258bff2be10e438942caeadd34b9a62a60a2bae877fcae01a80721f0ba",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [],
+      "notes": "Complete filed AD01 change-of-registered-office form. The electronic filing date is not graded as a document issue date.",
+      "extraction": {
+        "legal_name": "EFILING LIMITED",
+        "registration_number": "06425086",
+        "address": "2A RICKYARD BARN BLISWORTH HILL FARM STOKE ROAD BLISWORTH NORTHAMPTON UNITED KINGDOM NN7 3DB",
+        "expiry_date": null,
+        "issuing_authority": "Companies House"
+      },
+      "classification": {
+        "document_type": "address_evidence",
+        "issuing_authority": "Companies House",
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-searchable-ad01",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/16579753/filing-history/MzQ3ODM2MzU1OWFkaXF6a2N4/document",
+      "revision": "MzQ3ODM2MzU1OWFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-searchable-ad01.pdf",
+      "sha256": "e4eae3465afe30307cd7198f71865d61ce4851d1a82c4ef0b82fe57082b07801",
+      "source_sha256": "e4eae3465afe30307cd7198f71865d61ce4851d1a82c4ef0b82fe57082b07801",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [],
+      "notes": "Complete filed AD01 change-of-registered-office form. The electronic filing date is not graded as a document issue date.",
+      "extraction": {
+        "legal_name": "Searchable Limited",
+        "registration_number": "16579753",
+        "address": "10 QUEEN STREET PLACE CITY OF LONDON UNITED KINGDOM EC4R 1AG",
+        "expiry_date": null,
+        "issuing_authority": "Companies House"
+      },
+      "classification": {
+        "document_type": "address_evidence",
+        "issuing_authority": "Companies House",
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-service-inc",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/12052586/filing-history/MzQ2NTk1MDc4OGFkaXF6a2N4/document",
+      "revision": "MzQ2NTk1MDc4OGFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-service-inc.pdf",
+      "sha256": "48e4e83e59cfa6a4ad9c7080a51fcfb43ea82bb975779a58fd3aae99ffbc7ec6",
+      "source_sha256": "eb2300da02203d182e49ce48ac48ac2e902d5b5ffecf7f70e2025ec5aadfbf14",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [
+        "Complete standalone certificate on page 1. Other filing-pack documents were excluded."
+      ],
+      "notes": "Certificate numbers are transcribed from their own printed Company Number field, including its printed zero padding or absence of padding.",
+      "extraction": {
+        "legal_name": "THE SERVICE COMPXNY LTD",
+        "registration_number": "12052586",
+        "address": null,
+        "issue_date": "13th May 2025",
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "incorporation_certificate",
+        "issuing_authority": [
+          "Companies House",
+          "Registrar of Companies for England and Wales",
+          "Registrar of Companies for England/Wales"
+        ],
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-we-contract-inc",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/17426165/filing-history/MzU0MTM4NDY5MWFkaXF6a2N4/document",
+      "revision": "MzU0MTM4NDY5MWFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-we-contract-inc.pdf",
+      "sha256": "e6d16ea98aaffc94bb0fa0382f49d464c380fafbb57bfd3fc4a53008eb580251",
+      "source_sha256": "bb47475d4dfba5c798fb0ab841525a68c5501207f9854810d469d68326535ddd",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [
+        "Complete standalone certificate on page 1. Other filing-pack documents were excluded."
+      ],
+      "notes": "Certificate numbers are transcribed from their own printed Company Number field, including its printed zero padding or absence of padding.",
+      "extraction": {
+        "legal_name": "WE CONTRACT LTD",
+        "registration_number": "17426165",
+        "address": null,
+        "issue_date": "28th August 2026",
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "incorporation_certificate",
+        "issuing_authority": [
+          "Companies House",
+          "Registrar of Companies for England and Wales",
+          "Registrar of Companies for England/Wales"
+        ],
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-capel-inc",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/02686967/filing-history/MzQ1MzEyMDMyOWFkaXF6a2N4/document",
+      "revision": "MzQ1MzEyMDMyOWFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-capel-inc.pdf",
+      "sha256": "c31aaec8dc71eb885c5f39025399174d483a17cc54cbc20c96c4fb5190442d5c",
+      "source_sha256": "c31aaec8dc71eb885c5f39025399174d483a17cc54cbc20c96c4fb5190442d5c",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [],
+      "notes": "Certificate numbers are transcribed from their own printed Company Number field, including its printed zero padding or absence of padding.",
+      "extraction": {
+        "legal_name": "CAPEL COURT LIMITED",
+        "registration_number": "2686967",
+        "address": null,
+        "issue_date": "30th January 2025",
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "incorporation_certificate",
+        "issuing_authority": [
+          "Companies House",
+          "Registrar of Companies for England and Wales",
+          "Registrar of Companies for England/Wales"
+        ],
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-tekenable-inc",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/13489193/filing-history/MzMwNjMwOTIxOGFkaXF6a2N4/document",
+      "revision": "MzMwNjMwOTIxOGFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-tekenable-inc.pdf",
+      "sha256": "fd8ccc298eaa63dee9d200044cd319f1a64fe046439c866812e6ef3103e7edcf",
+      "source_sha256": "19f86d2ebb9e76b6f5b472c1b8dbeb77bffc6da5230069a01890dc8547010966",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [
+        "Complete standalone certificate on page 1. Other filing-pack documents were excluded."
+      ],
+      "notes": "Certificate numbers are transcribed from their own printed Company Number field, including its printed zero padding or absence of padding.",
+      "extraction": {
+        "legal_name": "TEKENABLE UK LIMITED",
+        "registration_number": "13489193",
+        "address": null,
+        "issue_date": "1st July 2021",
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "incorporation_certificate",
+        "issuing_authority": [
+          "Companies House",
+          "Registrar of Companies for England and Wales",
+          "Registrar of Companies for England/Wales"
+        ],
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "ch-please-recycle-inc",
+      "split": "holdout",
+      "source_type": "genuine",
+      "dataset_name": "Companies House public filing history",
+      "source_url": "https://find-and-update.company-information.service.gov.uk/company/06956887/filing-history/MjAzNjgxMjk1NWFkaXF6a2N4/document",
+      "revision": "MjAzNjgxMjk1NWFkaXF6a2N4",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ch-please-recycle-inc.pdf",
+      "sha256": "dc04c0ed9cb8330c5e374d590be1961ab8c2d204169d86818744dad5338f9147",
+      "source_sha256": "a029b08577fb92520b291cf6c549805790489b1be8e722af3ccad768091646b6",
+      "rights": "Public register access; filing images not redistributed in the repository",
+      "rights_url": "https://find-and-update.company-information.service.gov.uk/help/terms-of-use",
+      "input_preparation": [
+        "Complete standalone certificate on page 1. Other filing-pack documents were excluded."
+      ],
+      "notes": "Certificate numbers are transcribed from their own printed Company Number field, including its printed zero padding or absence of padding.",
+      "extraction": {
+        "legal_name": "PLEASE RECYCLE LTD",
+        "registration_number": "6956887",
+        "address": null,
+        "issue_date": "9th July 2009",
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "incorporation_certificate",
+        "issuing_authority": [
+          "Companies House",
+          "Registrar of Companies for England and Wales",
+          "Registrar of Companies for England/Wales"
+        ],
+        "language": "en",
+        "jurisdiction": "GB"
+      },
+      "translations": []
+    },
+    {
+      "id": "es-transform-4166",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2025/07/14/pdfs/BORME-C-2025-4166.pdf",
+      "revision": "BORME-C-2025-4166",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-transform-4166.pdf",
+      "sha256": "d8e66ef334ce3a9b62cc3d80df19170f71b12538f19b3fe5f51b013e36b3ee0a",
+      "source_sha256": "cf3587c83ffe01fe9021b364b25ef1da43be18dbaf1a45bad195290500d0f078",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "registration_number": null,
+        "address": null,
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "TRANSFORMACIÓN DE EMPRESAS",
+          "reference": "Company conversions",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2025/07/14/pdfs/BORME-C-2025-4166.pdf"
+        }
+      ]
+    },
+    {
+      "id": "es-transform-5288",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2025/09/29/pdfs/BORME-C-2025-5288.pdf",
+      "revision": "BORME-C-2025-5288",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-transform-5288.pdf",
+      "sha256": "238ddd9db1e3d9094f5b0be89ca99376919df3ff993f5e199f172e48dc3025fa",
+      "source_sha256": "27f834f1dd90e3d84ffe8f46718c2b6bd3c9bb5053546becf2a21a7690b166fa",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "registration_number": null,
+        "address": null,
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "TRANSFORMACIÓN DE EMPRESAS",
+          "reference": "Company conversions",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2025/09/29/pdfs/BORME-C-2025-5288.pdf"
+        }
+      ]
+    },
+    {
+      "id": "es-transform-5925",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2025/11/05/pdfs/BORME-C-2025-5925.pdf",
+      "revision": "BORME-C-2025-5925",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-transform-5925.pdf",
+      "sha256": "605d80ca0cd9622f104bd24eb0ed7f35138f58b9ad2465365c37ce36682dc75c",
+      "source_sha256": "cf1e52643e3ad472b2aebee1b8f434396d38302cd01c7c3c111727c1d2d324ca",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "registration_number": null,
+        "address": null,
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "TRANSFORMACIÓN DE EMPRESAS",
+          "reference": "Company conversions",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2025/11/05/pdfs/BORME-C-2025-5925.pdf"
+        }
+      ]
+    },
+    {
+      "id": "es-meeting-2829",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2025/05/26/pdfs/BORME-C-2025-2829.pdf",
+      "revision": "BORME-C-2025-2829",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-meeting-2829.pdf",
+      "sha256": "946ec02bb7a8632073dc8e36308e502feff20efe27acd147273cec80a83bb728",
+      "source_sha256": "6cfd299eb61b14e2daa2e3d3618ce37ca083adc44740f577d98a0f662a4774ed",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "legal_name": "ACTYUS SECONDARY, S.C.R, S.A.",
+        "registration_number": null,
+        "address": "Madrid, calle Serrano 37, 28001",
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "CONVOCATORIAS DE JUNTAS",
+          "reference": "Notices of shareholders’ meetings",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2025/05/26/pdfs/BORME-C-2025-2829.pdf"
+        }
+      ]
+    },
+    {
+      "id": "es-meeting-5015",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2026/09/17/pdfs/BORME-C-2026-5015.pdf",
+      "revision": "BORME-C-2026-5015",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-meeting-5015.pdf",
+      "sha256": "b8dd0905316c73dd117bc37776a34b254ab88ff9b8b4eea71a8cc8dc506da399",
+      "source_sha256": "b98c77e922883eb7dc289a839a03cb650ef718d5060c4d6b5efffbcc2bf586bc",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "legal_name": "DENCIA, S.A.",
+        "registration_number": null,
+        "address": null,
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "CONVOCATORIAS DE JUNTAS",
+          "reference": "Notices of shareholders’ meetings",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2026/09/17/pdfs/BORME-C-2026-5015.pdf"
+        }
+      ]
+    },
+    {
+      "id": "es-merger-3764",
+      "split": "holdout",
+      "source_type": "genuine",
+      "dataset_name": "Boletín Oficial del Registro Mercantil",
+      "source_url": "https://www.boe.es/borme/dias/2025/06/26/pdfs/BORME-C-2025-3764.pdf",
+      "revision": "BORME-C-2025-3764",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/es-merger-3764.pdf",
+      "sha256": "579f2bd47c96ede40a4eb015960c0fcaa35e69efb79aaa6e58906e251c477a67",
+      "source_sha256": "27b3b2ac5cacf8698ecf2034faf1a90ca95b207f6c2452050cf831dec52c687f",
+      "rights": "Agencia Estatal BOE general reuse conditions, with attribution and limits on personal data and third-party rights",
+      "rights_url": "https://www.boe.es/informacion/aviso_legal/index.php?lang=es",
+      "input_preparation": [
+        "All original notice pages retained; unrelated personal signatory details masked on the evaluation copy."
+      ],
+      "notes": "Official business notice. Gazette verification numbers are not company registration numbers. Ambiguous company names, dates and identifiers are not scored.",
+      "extraction": {
+        "expiry_date": null,
+        "issuing_authority": "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL"
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "BOLETÍN OFICIAL DEL REGISTRO MERCANTIL",
+          "Agencia Estatal Boletín Oficial del Estado",
+          "Agencia Estatal BOE",
+          "Registro Mercantil Central"
+        ],
+        "language": "es",
+        "jurisdiction": "ES"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "FUSIONES Y ABSORCIONES DE EMPRESAS",
+          "reference": "Company mergers and absorptions",
+          "provenance": "Provisional independent Spanish-to-English reference prepared before candidate runs. No bilingual human adjudication.",
+          "reference_status": "provisional",
+          "reference_url": "https://www.boe.es/borme/dias/2025/06/26/pdfs/BORME-C-2025-3764.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ca-koho",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Canada Gazette Part I, official French notices",
+      "source_url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-03-28/pdf/g1-16013.pdf#page=32",
+      "revision": "g1-16013 page 32",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ca-koho.pdf",
+      "sha256": "6603baff56c9263ff820054d4a270b3816aeffc1441d1f09a610b7d029069e90",
+      "source_sha256": "183bd41dbfdcc05d173bffe2fa949d862850f0debd5c59bf771ea0d51512f3c4",
+      "rights": "Public Canada Gazette issue; original issue not redistributed in the repository",
+      "rights_url": "https://www.canada.ca/en/transparency/terms.html",
+      "input_preparation": [
+        "The French notice is isolated from English and neighboring notices",
+        "The original publisher masthead is retained",
+        "Unrelated individual signatory excluded where applicable"
+      ],
+      "notes": "One complete French corporate notice from the bilingual issue. The printed number in the KOHO affiliate name does not count as a separately labelled registration number.",
+      "extraction": {
+        "registration_number": null,
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "Canada Gazette",
+          "Gazette du Canada"
+        ],
+        "language": "fr",
+        "jurisdiction": "CA"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "LETTRES PATENTES DE PROROGATION",
+          "reference": "LETTERS PATENT OF CONTINUANCE",
+          "provenance": "Publisher’s parallel English notice in the same official issue.",
+          "reference_status": "official_parallel",
+          "reference_url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-03-28/pdf/g1-16013.pdf#page=32"
+        }
+      ]
+    },
+    {
+      "id": "ca-cidel",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Canada Gazette Part I, official French notices",
+      "source_url": "https://gazette.gc.ca/rp-pr/p1/2013/2013-05-18/pdf/g1-14720.pdf#page=24",
+      "revision": "g1-14720 page 24",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ca-cidel.pdf",
+      "sha256": "f5772dc3224ff32308d92cd20591fb4f82a4db24002eb221f05c5026dc525731",
+      "source_sha256": "a0ca595c6a477b8af124e0a7f1f60c7d73c48a4d6158e115a24ee0c31b8afe45",
+      "rights": "Public Canada Gazette issue; original issue not redistributed in the repository",
+      "rights_url": "https://www.canada.ca/en/transparency/terms.html",
+      "input_preparation": [
+        "The French notice is isolated from English and neighboring notices",
+        "The original publisher masthead is retained",
+        "Unrelated individual signatory excluded where applicable"
+      ],
+      "notes": "One complete French corporate notice from the bilingual issue. The printed number in the KOHO affiliate name does not count as a separately labelled registration number.",
+      "extraction": {
+        "registration_number": null,
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "Canada Gazette",
+          "Gazette du Canada"
+        ],
+        "language": "fr",
+        "jurisdiction": "CA"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "LETTRES PATENTES DE CONSTITUTION ET LETTRES PATENTES DE PROROGATION",
+          "reference": "LETTERS PATENT OF INCORPORATION AND LETTERS PATENT OF CONTINUANCE",
+          "provenance": "Publisher’s parallel English notice in the same official issue.",
+          "reference_status": "official_parallel",
+          "reference_url": "https://gazette.gc.ca/rp-pr/p1/2013/2013-05-18/pdf/g1-14720.pdf#page=24"
+        }
+      ]
+    },
+    {
+      "id": "ca-firstcan",
+      "split": "holdout",
+      "source_type": "genuine",
+      "dataset_name": "Canada Gazette Part I, official French notices",
+      "source_url": "https://gazette.gc.ca/rp-pr/p1/2004/2004-09-11/pdf/g1-13837.pdf#page=33",
+      "revision": "g1-13837 page 33",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/ca-firstcan.pdf",
+      "sha256": "babe8a09a57648b690a814750108ac70c120c8a73fe5c6c6d8c1b7005e98c08c",
+      "source_sha256": "7456734d2a4f5ef6356dcfa70eb6762bf1cc0c355228db09bf789c324e031b67",
+      "rights": "Public Canada Gazette issue; original issue not redistributed in the repository",
+      "rights_url": "https://www.canada.ca/en/transparency/terms.html",
+      "input_preparation": [
+        "The French notice is isolated from English and neighboring notices",
+        "The original publisher masthead is retained",
+        "Unrelated individual signatory excluded where applicable"
+      ],
+      "notes": "One complete French corporate notice from the bilingual issue. The printed number in the KOHO affiliate name does not count as a separately labelled registration number.",
+      "extraction": {
+        "legal_name": "FIRSTCAN MANAGEMENT INC.",
+        "registration_number": null,
+        "expiry_date": null
+      },
+      "classification": {
+        "document_type": "official_gazette_notice",
+        "issuing_authority": [
+          "Canada Gazette",
+          "Gazette du Canada"
+        ],
+        "language": "fr",
+        "jurisdiction": "CA"
+      },
+      "translations": [
+        {
+          "field": "document_heading",
+          "source": "LETTRES PATENTES DE CONSTITUTION",
+          "reference": "LETTERS PATENT OF INCORPORATION",
+          "provenance": "Publisher’s parallel English notice in the same official issue.",
+          "reference_status": "official_parallel",
+          "reference_url": "https://gazette.gc.ca/rp-pr/p1/2004/2004-09-11/pdf/g1-13837.pdf#page=33"
+        }
+      ]
+    },
+    {
+      "id": "or-nike-open-record",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Oregon Secretary of State Active Businesses – ALL",
+      "source_url": "https://data.oregon.gov/resource/tckn-sxa6.json?%24select=business_name%2Cregistry_number%2Cregistry_date%2Centity_type%2Cassociated_name_type%2Caddress%2Caddress_continued%2Ccity%2Cstate%2Czip%2Cjurisdiction&%24where=upper%28business_name%29%3D%27NIKE%2C+INC.%27&%24order=registry_number%2Cassociated_name_type&%24limit=25",
+      "revision": "tckn-sxa6, organization record 8739914",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/or-nike-open-record.pdf",
+      "sha256": "87f01f5a760aeaa4b739cc5db5af5617e431f40ef5e15bc5e541f991f998cd55",
+      "source_sha256": "aa1a770cc8cdd4f48fe6bf68ff036ba89827f6f950fbdbde52c1a128f05d2c16",
+      "rights": "Public Oregon Open Data Portal business fields; no officers or personal contact fields included",
+      "rights_url": "https://data.oregon.gov/business/Active-Businesses-ALL/tckn-sxa6/data",
+      "input_preparation": [
+        "Organization principal-place-of-business API row rendered into a PDF without altering printed business field values."
+      ],
+      "notes": "Official genuine structured registry data in a derived one-page representation. Registry date is not graded as document issue date.",
+      "extraction": {
+        "legal_name": "NIKE, INC.",
+        "registration_number": "8739914",
+        "address": "ONE BOWERMAN DRIVE BEAVERTON OR 97005",
+        "expiry_date": null,
+        "issuing_authority": "Oregon Secretary of State, Corporation Division"
+      },
+      "classification": {
+        "document_type": "official_registry_extract",
+        "issuing_authority": [
+          "Oregon Secretary of State, Corporation Division",
+          "Oregon Secretary of State",
+          "Oregon Secretary of State Corporation Division"
+        ],
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "or-columbia-open-record",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Oregon Secretary of State Active Businesses – ALL",
+      "source_url": "https://data.oregon.gov/resource/tckn-sxa6.json?%24select=business_name%2Cregistry_number%2Cregistry_date%2Centity_type%2Cassociated_name_type%2Caddress%2Caddress_continued%2Ccity%2Cstate%2Czip%2Cjurisdiction&%24where=upper%28business_name%29%3D%27COLUMBIA+SPORTSWEAR+COMPANY%27&%24order=registry_number%2Cassociated_name_type&%24limit=25",
+      "revision": "tckn-sxa6, organization record 6599310",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/or-columbia-open-record.pdf",
+      "sha256": "66dafe1e555087dec8c539a52e50088bb49065fc09dfab9b98c4fca8fb57a64b",
+      "source_sha256": "b814252eb9079ab8bcc7f7b58b89a44bf708a995aa4c153e7338e149178ba767",
+      "rights": "Public Oregon Open Data Portal business fields; no officers or personal contact fields included",
+      "rights_url": "https://data.oregon.gov/business/Active-Businesses-ALL/tckn-sxa6/data",
+      "input_preparation": [
+        "Organization principal-place-of-business API row rendered into a PDF without altering printed business field values."
+      ],
+      "notes": "Official genuine structured registry data in a derived one-page representation. Registry date is not graded as document issue date.",
+      "extraction": {
+        "legal_name": "COLUMBIA SPORTSWEAR COMPANY",
+        "registration_number": "6599310",
+        "address": "14375 NW SCIENCE PARK DR PORTLAND OR 97229",
+        "expiry_date": null,
+        "issuing_authority": "Oregon Secretary of State, Corporation Division"
+      },
+      "classification": {
+        "document_type": "official_registry_extract",
+        "issuing_authority": [
+          "Oregon Secretary of State, Corporation Division",
+          "Oregon Secretary of State",
+          "Oregon Secretary of State Corporation Division"
+        ],
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "or-lithia-open-record",
+      "split": "development",
+      "source_type": "genuine",
+      "dataset_name": "Oregon Secretary of State Active Businesses – ALL",
+      "source_url": "https://data.oregon.gov/resource/tckn-sxa6.json?%24select=business_name%2Cregistry_number%2Cregistry_date%2Centity_type%2Cassociated_name_type%2Caddress%2Caddress_continued%2Ccity%2Cstate%2Czip%2Cjurisdiction&%24where=upper%28business_name%29%3D%27LITHIA+MOTORS%2C+INC.%27&%24order=registry_number%2Cassociated_name_type&%24limit=25",
+      "revision": "tckn-sxa6, organization record 8513111",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Gold fields transcribed from the rendered official source before candidate evaluation. No independent second annotator adjudication.",
+      "evidence_mode": "saved snapshot",
+      "path": "snapshots/or-lithia-open-record.pdf",
+      "sha256": "0db0a7cb7b9d5fb7dd5db68762bc473b6e3a046b81fbd03a4bd197e1e03300a6",
+      "source_sha256": "dd5230256e75694e9d7ead66597a240d1637a7fdd420fa91e4448d6a36d10516",
+      "rights": "Public Oregon Open Data Portal business fields; no officers or personal contact fields included",
+      "rights_url": "https://data.oregon.gov/business/Active-Businesses-ALL/tckn-sxa6/data",
+      "input_preparation": [
+        "Organization principal-place-of-business API row rendered into a PDF without altering printed business field values."
+      ],
+      "notes": "Official genuine structured registry data in a derived one-page representation. Registry date is not graded as document issue date.",
+      "extraction": {
+        "legal_name": "LITHIA MOTORS, INC.",
+        "registration_number": "8513111",
+        "address": "150 N BARTLETT STREET MEDFORD OR 97501",
+        "expiry_date": null,
+        "issuing_authority": "Oregon Secretary of State, Corporation Division"
+      },
+      "classification": {
+        "document_type": "official_registry_extract",
+        "issuing_authority": [
+          "Oregon Secretary of State, Corporation Division",
+          "Oregon Secretary of State",
+          "Oregon Secretary of State Corporation Division"
+        ],
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K105",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K105.pdf",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K105.pdf",
+      "sha256": "76232a7905702b76d98421b7419881120481afc5a3d09bed1083a74c6a9ef18a",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Recognized but unacceptable",
+      "extraction": {
+        "legal_name": "Orchid Works LLC",
+        "registration_number": "CS-74105",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issuing_authority": "Orchid Works LLC",
+        "issue_date": "2024-07-01"
+      },
+      "classification": {
+        "document_type": "board_minutes",
+        "issuing_authority": "Orchid Works LLC",
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K106",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K106.pdf",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K106.pdf",
+      "sha256": "b767b01fffec2207c7908faa97981f37383a0420fd8562207cf9390e06d09c99",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Unsupported document",
+      "extraction": {
+        "legal_name": "Elm Freight Inc.",
+        "registration_number": "CS-74106",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issuing_authority": "Fictional Retail Shop",
+        "issue_date": "2024-07-01"
+      },
+      "classification": {
+        "document_type": "receipt",
+        "issuing_authority": "Fictional Retail Shop",
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K110",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K110.pdf",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K110.pdf",
+      "sha256": "3fb46d65b3d8d75b61e83d5b360e542a8edea708031e966de01bcfaf15c4ef07",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Registration number absent",
+      "extraction": {
+        "legal_name": "Clover Office LLC",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issuing_authority": "Cedar State Business Registry",
+        "issue_date": "2024-07-01",
+        "registration_number": null
+      },
+      "classification": {
+        "document_type": "registration_certificate",
+        "issuing_authority": "Cedar State Business Registry",
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K126",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K126.pdf",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K126.pdf",
+      "sha256": "a68ed8180cabd576e2b06cecce3dfa46ba0aba215b978c42852b97b0ec7fa629",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Inline font change in altered registration number",
+      "extraction": {
+        "legal_name": "Opal Bike Works LLC",
+        "registration_number": "CS-74162",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issuing_authority": "Cedar State Business Registry",
+        "issue_date": "2024-07-01"
+      },
+      "classification": {
+        "document_type": "registration_certificate",
+        "issuing_authority": "Cedar State Business Registry",
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K128",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K128.pdf",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K128.pdf",
+      "sha256": "2e1b72b51e683134334d3624c7535636e32556c577dc4f3db758e37f5e94142a",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Issuing authority absent from certificate",
+      "extraction": {
+        "legal_name": "Moss Window LLC",
+        "registration_number": "CS-74128",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issue_date": "2024-07-01",
+        "issuing_authority": null
+      },
+      "classification": {
+        "document_type": "registration_certificate",
+        "issuing_authority": null,
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    },
+    {
+      "id": "CP-K129",
+      "split": "development",
+      "source_type": "synthetic",
+      "dataset_name": "CedarPay fictional specimens",
+      "source_url": "https://github.com/Vighnesh90/cedarpay-kyb/blob/1ed47303a499f52d8510fc77484681c1bac7b996/kyb/data/documents/CP-K129.png",
+      "revision": "CedarPay KYB 29-file original bundle",
+      "retrieved_on": "2026-12-06",
+      "answer_provenance": "Original CedarPay fictional specimen and local answer key; exact values confirmed from the specimen before the sweep.",
+      "evidence_mode": "saved snapshot",
+      "path": "../documents/CP-K129.png",
+      "sha256": "184ac9ebb0bc0a4689f18fc4c0fd8572294de343e6baea018b1ef0304577ffbd",
+      "source_sha256": null,
+      "rights": "Project-created fictional specimen",
+      "rights_url": null,
+      "input_preparation": [],
+      "notes": "Issuing authority obscured in image",
+      "extraction": {
+        "legal_name": "Dune Records LLC",
+        "registration_number": "CS-74129",
+        "address": "410 Lantern Avenue, Portland, OR 97205",
+        "expiry_date": "2028-12-05",
+        "issuing_authority": null
+      },
+      "classification": {
+        "document_type": "registration_certificate",
+        "issuing_authority": null,
+        "language": "en",
+        "jurisdiction": "US"
+      },
+      "translations": []
+    }
+  ]
+}

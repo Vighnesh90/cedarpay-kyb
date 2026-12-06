@@ -1,15 +1,19 @@
 import base64
 import json
+import time
 import unittest
+from threading import Barrier
 from unittest.mock import patch
 
 import httpx
+import pymupdf
 from openai import OpenAI
 from streamlit.testing.v1 import AppTest
 
-from kyb.agents import (LOOKUP_TOOL, AddressVerification, Classification, DecisionRecommendation,
-                        Evidence, ExtractedField, Extraction, FraudQuality, Integrity, Match, Matching,
-                        Quality, StageResult, identify_document, investigate, run_stage)
+from kyb.agents import (EXTRACTION_FIELDS, LOOKUP_TOOL, AddressVerification, Agent1Extraction, Classification,
+                        CedarGuard, CedarResolveDecision, Evidence, ExtractedField, Extraction,
+                        Match, Matching, StageResult, TamperingSignal, VisualTampering, document_input,
+                        extract_document, extraction_contract, identify_document, investigate, run_stage)
 from kyb.core import (FIELDS, ROOT, address_lookup_eligible, apply_result, compare, decision, ingest, new_case,
                       read_json, review_case, reverse_corrections, valid_evidence)
 from kyb.seed import render_pdf
@@ -50,17 +54,25 @@ def address_stages(profile, heading="Business address statement", issuer="Cedar 
             issuer="Cedar State Business Registry", language="English", jurisdiction="US",
             requirement="Business address", category="address", verdict="acceptable", policy_id="US-ADDR-01",
             evidence=evidence("Business address statement"), uncertainty=None),
-        "fraud_quality": FraudQuality(
-            quality=Quality(blur=5, readability="Clear", defects=[], flags=[], affected_areas=[],
-                            evidence=None, resubmit=False),
-            integrity=Integrity(concern="none", signals=[], rationale="No supported anomalies"),
-            recommendation="accepted"),
+        "cedar_guard": CedarGuard(visual_tampering=VisualTampering(
+            risk_level="LOW", signals=[], rationale="No material visible signs of manipulation.")),
         "extraction": extraction,
         "validation": matches,
-        "decision": DecisionRecommendation(disposition="verified", rationale="Required evidence matches"),
+        "decision": CedarResolveDecision(disposition="verified", rationale="Required evidence matches"),
     }.items()}
-    stages["fraud_quality"].tool_result = {"third_party": {"source": "Test fixture", "status": "clear"}}
+    stages["decision"].tool_result = {"source": "CedarResolve", "execution": "deterministic", "fraud_check": "approved"}
     return stages
+
+
+def agent1_output(profile, heading="Business address statement", kind="address_evidence"):
+    original = address_stages(profile, heading=heading)["extraction"].output
+    return Agent1Extraction.model_validate({**original.model_dump(), "language": "en", "document_kind": kind,
+        "document_heading_translation": None, "classification_evidence": [{"page": 1, "snippet": heading}],
+        "classification_uncertainty": None, "fields": [
+            *({**field.model_dump(), "alternatives": []} for field in original.fields),
+            {"name": "issue_date", "value": None, "normalized": None, "certainty": "missing",
+             "evidence": None, "translation": None, "alternatives": []},
+        ]})
 
 
 class GateTests(unittest.TestCase):
@@ -107,12 +119,13 @@ class GateTests(unittest.TestCase):
         missing_address = next(field for field in extraction.fields if field.name == "address")
         missing_address.value, missing_address.certainty, missing_address.evidence = None, "missing", None
         next(field for field in stages["validation"].output.fields if field.name == "address").evidence = None
-        inputs = (extraction, stages["identification"].output, stages["fraud_quality"].output)
+        inputs = (extraction, stages["identification"].output, stages["cedar_guard"].output)
         self.assertTrue(address_lookup_eligible(POLICY, profile, doc, *inputs))
         self.assertFalse(address_lookup_eligible(POLICY, profile, printed, *inputs))
-        stages["fraud_quality"].output.quality.defects = ["cropped"]
+        assessment = stages["cedar_guard"].output.visual_tampering
+        assessment.risk_level = "UNABLE_TO_ASSESS"
         self.assertFalse(address_lookup_eligible(POLICY, profile, doc, *inputs))
-        stages["fraud_quality"].output.quality.defects = []
+        assessment.risk_level = "LOW"
         observed = "410 Lantern Avenue, Portland, OR 97205"
         lookup = AddressVerification(status="found", address=observed, rationale="Matched a registry entry")
         stages["address_verification"] = StageResult(output=lookup)
@@ -139,15 +152,23 @@ class GateTests(unittest.TestCase):
         stages["address_verification"].tool_result = no_result
         self.assertEqual(decision(POLICY, profile, doc, stages, no_result)[0], "more_evidence")
 
-    def test_overall_recommendation_cannot_override_evidence_or_third_party_signal(self):
+    def test_cedar_resolve_uses_visual_evidence_without_an_ai_recommendation(self):
         profile, doc = seed("CP-K102")
         stages = address_stages(profile)
-        stages["decision"].output.disposition = "review"
+        stages.pop("decision")
+        guard = stages["cedar_guard"]
+        self.assertEqual(decision(POLICY, profile, doc, stages, {})[0], "verified")
+        guard.output = CedarGuard(visual_tampering=VisualTampering(
+            risk_level="HIGH", rationale="The registration digits show a pasted image patch.", signals=[
+                TamperingSignal(signal="Overlay", page_number=1, affected_field="registration_number",
+                                supporting_evidence="Rectangular edge beneath altered characters.")]))
+        self.assertEqual(decision(POLICY, profile, doc, stages, {})[0], "rejected")
+        guard.output.visual_tampering.signals[0].page_number = 2
         self.assertEqual(decision(POLICY, profile, doc, stages, {})[0], "review")
-        stages["decision"].output.disposition = "verified"
-        stages["fraud_quality"].tool_result = {"third_party": {"status": "hit", "source": "Test"}}
+        guard.output = CedarGuard(visual_tampering=VisualTampering(
+            risk_level="UNABLE_TO_ASSESS", signals=[], rationale="The relevant evidence is obscured."))
         self.assertEqual(decision(POLICY, profile, doc, stages, {})[0], "review")
-        stages["fraud_quality"].tool_result = {}
+        guard.output = None
         self.assertEqual(decision(POLICY, profile, doc, stages, {})[0], "review")
 
     def test_duplicate_registration_candidates_block_even_when_models_miss_conflict(self):
@@ -185,10 +206,29 @@ class GateTests(unittest.TestCase):
                 self.assertEqual(local_policy(doc, actual).output.verdict, expected)
                 self.assertEqual(local_policy(doc, extracted).output.verdict, "uncertain")
 
-    def test_source_pagination_blocks_missing_pages_independently_of_quality_stage(self):
+    def test_agent1_classification_is_primary_even_for_an_unfamiliar_heading(self):
+        profile, _ = seed("CP-K112")
+        profile["requirement"] = "Business registration"
+        heading = "Administrative record 116"
+        issuer = "Cedar State Business Registry"
+        reason = "This document attests the legal registration of the business."
+        doc = ingest("record.pdf", render_pdf(heading, issuer, [("LEGAL NAME", profile["legal_name"])], [reason], 1))
+        extraction = agent1_output(profile, heading, "registration_certificate")
+        extraction.classification_evidence = [Evidence(page=1, snippet=reason)]
+        eligible = identify_document(POLICY, profile, doc, extraction)
+        self.assertEqual((eligible.output.kind, eligible.output.verdict), ("registration_certificate", "acceptable"))
+        self.assertEqual(eligible.exchanges, [])
+        invoice = extraction.model_copy(update={"document_kind": "invoice"})
+        self.assertEqual(identify_document(POLICY, profile, doc, invoice).output.verdict, "unacceptable")
+        foreign = extraction.model_copy(update={"jurisdiction": "ES"})
+        self.assertEqual(identify_document(POLICY, profile, doc, foreign).output.verdict, "unacceptable")
+        unsupported = extraction.model_copy(update={"classification_evidence": [Evidence(page=1, snippet="Invented excerpt")]})
+        self.assertEqual(identify_document(POLICY, profile, doc, unsupported).output.verdict, "uncertain")
+
+    def test_source_pagination_blocks_missing_pages_despite_a_low_risk_assessment(self):
         profile, doc = seed("CP-K109")
         stages = address_stages(profile)
-        self.assertFalse(stages["fraud_quality"].output.quality.defects)
+        self.assertEqual(stages["cedar_guard"].output.visual_tampering.risk_level, "LOW")
         outcome, reason = decision(POLICY, profile, doc, stages, {})
         self.assertEqual(outcome, "resubmit")
         self.assertIn("source pagination", reason)
@@ -276,45 +316,79 @@ class GateTests(unittest.TestCase):
 
 
 class ResponsesContract(unittest.TestCase):
-    def test_investigation_runs_extraction_before_downstream_stages_and_skips_unneeded_lookup(self):
+    def test_document_agents_overlap_and_decision_runs_without_an_api_call(self):
         profile, doc = seed("CP-K102")
         stages = address_stages(profile)
         calls = []
-        models = {"extraction": "gpt-5.4", "fraud_quality": "gpt-6-luna",
-                  "validation": "gpt-5.4-mini", "decision": "gpt-5.4"}
-        efforts = {"extraction": "medium", "fraud_quality": "high", "validation": "low", "decision": "low"}
+        models = {"extraction": "gpt-5.4", "cedar_guard": "gpt-6-luna", "validation": "gpt-5.4-mini"}
+        efforts = {"extraction": "medium", "cedar_guard": "high", "validation": "low"}
+        agents_ready = Barrier(2, timeout=5)
+        progress = []
 
         def mock_stage(name, client, model, context, *args, **kwargs):
             calls.append(name)
             self.assertEqual((model, kwargs["effort"]), (models[name], efforts[name]))
             self.assertNotIn("golden", json.dumps(context))
-            if name == "fraud_quality":
-                self.assertEqual(context["extraction"], stages["extraction"].output.model_dump())
+            if name in {"extraction", "cedar_guard"}:
+                agents_ready.wait()
+                time.sleep(0.012)
+            if name == "cedar_guard":
+                self.assertEqual(context, {})
             if name == "extraction":
                 self.assertNotIn("submitted", context)
-                self.assertEqual(set(context["field_names"]), {*FIELDS, "issuing_authority"})
+                self.assertEqual(set(context["field_names"]), set(EXTRACTION_FIELDS))
             if name == "validation":
                 self.assertEqual(set(context["submitted"]), set(FIELDS))
                 self.assertNotIn("issuing_authority", {row["name"] for row in context["extracted"]})
-            if name == "decision":
-                self.assertIn("validation", context["findings"])
             return stages[name]
 
         with patch("kyb.agents.run_stage", side_effect=mock_stage):
-            result = investigate(doc, profile, POLICY, models=models, client=object(), efforts=efforts)
-        self.assertEqual(calls, ["extraction", "fraud_quality", "validation", "decision"])
+            result = investigate(doc, profile, POLICY, models=models, client=object(), efforts=efforts,
+                                 progress=progress.append)
+        self.assertCountEqual(calls[:2], ["extraction", "cedar_guard"])
+        self.assertEqual(calls[2:], ["validation"])
+        self.assertEqual(progress, ["extraction", "cedar_guard", "identification", "validation", "decision"])
+        self.assertGreater(result["parallel_execution"]["overlap_ms"], 0)
         self.assertEqual(result["stages"]["identification"].exchanges, [])
         self.assertEqual(result["stages"]["identification"].tool_result["verdict"], "acceptable")
+        self.assertEqual(result["stages"]["decision"].exchanges, [])
+        self.assertEqual(result["stages"]["decision"].tool_result["fraud_check"], "approved")
         self.assertEqual(result["outcome"], "verified")
+
+    def test_guard_high_or_failure_stops_downstream_automation(self):
+        profile, doc = seed("CP-K102")
+        extracted = address_stages(profile)["extraction"]
+        finding = TamperingSignal(signal="Overlay", page_number=1, affected_field="registration_number",
+                                  supporting_evidence="A patch boundary crosses the printed value.")
+        high = CedarGuard(visual_tampering=VisualTampering(risk_level="HIGH", signals=[finding],
+                                                            rationale="A visible patch affects a key identifier."))
+        scenarios = ((high, "rejected", "rejected"), (None, "review", "human_review"))
+        for guard, outcome, fraud_check in scenarios:
+            with self.subTest(outcome=outcome):
+                invoked = []
+
+                def stage_runner(stage, *_args, **_kwargs):
+                    invoked.append(stage)
+                    return extracted if stage == "extraction" else StageResult(output=guard)
+
+                result = investigate(doc, profile, POLICY, client=object(), stage_runner=stage_runner)
+                self.assertCountEqual(invoked, ["extraction", "cedar_guard"])
+                self.assertEqual(result["outcome"], outcome)
+                self.assertEqual(result["stages"]["decision"].tool_result["fraud_check"], fraud_check)
+                self.assertEqual(result["stages"]["decision"].exchanges, [])
 
     def test_extraction_sends_rendered_pages_and_records_no_image_bytes(self):
         profile, doc = seed("CP-K102")
-        expected = address_stages(profile)["extraction"].output
+        expected = agent1_output(profile)
+        bodies = []
 
         def handle(req):
             body = json.loads(req.content)
+            bodies.append(body)
             content = body["input"][0]["content"]
-            self.assertNotIn("submitted", json.loads(content[0]["text"]))
+            self.assertEqual(set(json.loads(content[0]["text"])),
+                             {"field_names", "total_pages", "original_pages_in_attachment_order"})
+            self.assertEqual(body["text"]["format"], extraction_contract("gpt-5.4-mini", "low")["request"]["text"]["format"])
             images = [part for part in content if part["type"] == "input_image"]
             self.assertEqual(len(images), doc.pages)
             prefix, data = images[0]["image_url"].split(",", 1)
@@ -331,11 +405,69 @@ class ResponsesContract(unittest.TestCase):
 
         with OpenAI(api_key="fixture", http_client=httpx.Client(transport=httpx.MockTransport(handle))) as client:
             result = run_stage("extraction", client, "gpt-5.4-mini",
-                               {"field_names": [*FIELDS, "issuing_authority"]}, document=doc)
+                               {"submitted": profile, "expected": "Never forward labels", "controlled_test_fixture": True},
+                               document=doc, effort="low")
+            evaluated = extract_document(doc, client, "gpt-5.4-mini", effort="low")
         self.assertEqual(result.output, expected)
+        self.assertEqual(evaluated.output, expected)
+        self.assertEqual(bodies[0], bodies[1])
+        self.assertNotIn("known evaluation specimen", bodies[0]["instructions"])
         self.assertNotIn("data:image/", json.dumps(result.exchanges))
         self.assertEqual([part["source_page"] for part in result.exchanges[0]["request"]["input"]
                           if part.get("type") == "input_image"], list(doc.selected))
+
+    def test_agent1_retries_only_token_cap_once_and_rejects_partial_or_malformed_json(self):
+        profile, doc = seed("CP-K102")
+        valid = agent1_output(profile).model_dump_json()
+        coerced = json.loads(valid)
+        coerced["heading_evidence"]["page"] = "1"
+        scenarios = (
+            ([("incomplete", "max_output_tokens", "{"), ("completed", None, valid)], True),
+            ([("incomplete", "max_output_tokens", "{"), ("incomplete", "max_output_tokens", "{")], False),
+            ([("incomplete", "content_filter", "{")], False),
+            ([("completed", None, "{")], False),
+            ([("completed", None, json.dumps(coerced))], False),
+        )
+        for replies, completed in scenarios:
+            with self.subTest(replies=[reply[:2] for reply in replies]):
+                caps = []
+
+                def handle(req):
+                    status, reason, content = replies[len(caps)]
+                    caps.append(json.loads(req.content)["max_output_tokens"])
+                    return httpx.Response(200, headers={"x-request-id": f"req_{len(caps)}"}, json={
+                        "id": f"resp_{len(caps)}", "object": "response", "status": status, "created_at": 1,
+                        "model": "gpt-6-luna", "incomplete_details": {"reason": reason} if reason else None,
+                        "output": [{"type": "message", "id": "msg", "role": "assistant", "status": status,
+                                    "content": [{"type": "output_text", "text": content, "annotations": []}]}],
+                        "usage": {"input_tokens": 200, "input_tokens_details": {"cached_tokens": 100},
+                                  "output_tokens": 50, "output_tokens_details": {"reasoning_tokens": 10},
+                                  "total_tokens": 250},
+                    })
+
+                with OpenAI(api_key="fixture", http_client=httpx.Client(transport=httpx.MockTransport(handle))) as client:
+                    result = extract_document(doc, client, "gpt-6-luna", "low",
+                                              max_output_tokens=6_000, retry_max_output_tokens=12_000)
+                self.assertEqual(caps, [6_000, 12_000][:len(replies)])
+                self.assertEqual(result.output is not None, completed)
+                self.assertAlmostEqual(result.estimated_cost, len(replies) * .000036)
+                self.assertTrue(all(call["response"]["request_id"] for call in result.exchanges))
+                self.assertEqual(sum(call["response"]["tokens"]["reasoning"] for call in result.exchanges),
+                                 10 * len(replies))
+                if len(replies) == 2:
+                    self.assertEqual(result.exchanges[-1]["retry_reason"], "max_output_tokens")
+
+    def test_agent1_image_renders_visible_pdf_annotations(self):
+        with pymupdf.open() as pdf:
+            page = pdf.new_page(width=200, height=100)
+            page.insert_text((25, 35), "Example text")
+            patch = page.add_rect_annot(pymupdf.Rect(20, 20, 90, 40))
+            patch.set_colors(fill=(0, 0, 0), stroke=(0, 0, 0))
+            patch.update()
+            doc = ingest("annotated.pdf", pdf.tobytes())
+        inputs, _ = document_input(doc)
+        raster = pymupdf.Pixmap(base64.b64decode(inputs[1]["image_url"].split(",", 1)[1]))
+        self.assertLess(max(raster.pixel(120, 75)), 12)
 
     def test_tool_roundtrip_uses_only_authorized_address_and_preserves_raw_output(self):
         calls, provider_calls = [], []
@@ -355,6 +487,8 @@ class ResponsesContract(unittest.TestCase):
             else:
                 self.assertEqual(body["input"][-1]["type"], "function_call_output")
                 self.assertEqual(body["tool_choice"], "none")
+                visible = json.loads(body["input"][-1]["output"])
+                self.assertEqual(visible, {"source": "Business directory", "status": "found", "address": "Sample Street"})
                 content = {"status": "found", "address": "Sample Street", "rationale": "Receipt matches"}
                 output = [{"type": "message", "id": "msg_test", "role": "assistant", "status": "completed",
                            "content": [{"type": "output_text", "text": json.dumps(content), "annotations": []}]}]
@@ -373,9 +507,48 @@ class ResponsesContract(unittest.TestCase):
                                authorized_address=query, provider=provider, effort="low")
         self.assertIsNone(result.error)
         self.assertEqual(result.output.address, "Sample Street")
+        self.assertEqual(result.tool_result["source"], "Test fixture")
         self.assertEqual(provider_calls, [query])
         self.assertEqual(len(result.exchanges), 2)
         self.assertGreater(result.estimated_cost, 0)
+
+    def test_nonvisual_agents_record_usage_for_malformed_structured_output(self):
+        query = {"legal_name": "Example Business", "country": "US", "registration_number": "CS-00000"}
+        for stage, receipt_count in (("validation", 1), ("address_verification", 2)):
+            with self.subTest(stage=stage):
+                requests = []
+
+                def handle(req):
+                    requests.append(json.loads(req.content))
+                    if stage == "address_verification" and len(requests) == 1:
+                        output = [{"type": "function_call", "id": "fc_test", "name": LOOKUP_TOOL["name"],
+                                   "call_id": "call_test", "arguments": "{}", "status": "completed"}]
+                    else:
+                        output = [{"type": "message", "id": "msg", "role": "assistant", "status": "completed",
+                                   "content": [{"type": "output_text", "text": "{", "annotations": []}]}]
+                    return httpx.Response(200, headers={"x-request-id": f"req_{len(requests)}"}, json={
+                        "id": f"resp_{len(requests)}", "object": "response", "status": "completed",
+                        "created_at": 1, "model": "gpt-5.4-mini", "output": output,
+                        "usage": {"input_tokens": 100, "output_tokens": 10, "total_tokens": 110,
+                                  "input_tokens_details": {"cached_tokens": 10},
+                                  "output_tokens_details": {"reasoning_tokens": 3}},
+                    })
+
+                def provider(_query):
+                    return {"status": "not_found"}
+
+                with OpenAI(api_key="fixture", http_client=httpx.Client(transport=httpx.MockTransport(handle))) as client:
+                    result = run_stage(stage, client, "gpt-5.4-mini", {}, effort="low", provider=provider,
+                                       authorized_address=query if stage == "address_verification" else None)
+                self.assertEqual(len(requests), receipt_count)
+                self.assertIsNone(result.output)
+                self.assertIsNotNone(result.error)
+                self.assertGreater(result.estimated_cost, 0)
+                self.assertEqual(len(result.exchanges), receipt_count)
+                for index, exchange in enumerate(result.exchanges, start=1):
+                    self.assertEqual(exchange["response"]["request_id"], f"req_{index}")
+                    self.assertEqual(exchange["response"]["tokens"], {"input": 100, "output": 10,
+                                                                       "cached": 10, "reasoning": 3})
 
 
 class StreamlitFlow(unittest.TestCase):
@@ -384,7 +557,7 @@ class StreamlitFlow(unittest.TestCase):
         return next(button for button in app.button if button.label == label).click().run()
 
     def test_baseline_live_approval_and_review_navigation(self):
-        app = AppTest.from_file(str(ROOT / "app.py")).run()
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=10).run()
         self.assertFalse(app.exception)
         self.assertEqual(app.title[0].value, "Accept payments")
         self.assertIn("Legal business name", [caption.value for caption in app.caption])
@@ -517,6 +690,27 @@ class StreamlitFlow(unittest.TestCase):
         app = AppTest.from_file(str(ROOT / "app.py")).run()
         app.radio(key="workspace").set_value("Evaluation lab").run()
         self.assertEqual([tab.label for tab in app.tabs], ["Results", "Sample documents", "Run a test"])
+        cards = list(app.tabs[0].children.values())
+        names = ["CedarLens — Document understanding", "CedarGuard — Visual tampering detection",
+                 "CedarMatch — Merchant information validation", "CedarLocate — Independent address verification",
+                 "End-to-End Evaluation"]
+        self.assertEqual(len(cards), len(names))
+        for name, card in zip(names, cards):
+            self.assertTrue(card.label.startswith(f"**{name}"), card.label)
+            self.assertFalse(card.proto.expanded)
+            subsections = [child for child in card.children.values() if child.type == "expander"]
+            self.assertEqual([child.label for child in subsections], [
+                "Underlying Measurements", "Scoring Methodology and Rationale",
+                "Agent Details", "Request and Response Traces",
+            ])
+            self.assertTrue(all(not child.proto.expanded for child in subsections))
+        for card in cards[:4]:
+            self.assertTrue(any(table.value.columns.tolist() == [
+                "Model", "Reasoning effort", "Accuracy score", "Latency score", "Cost score", "Overall score", "Rank"
+            ] for table in card.dataframe))
+        comparison_sections = [box.label for box in app.expander]
+        self.assertNotIn("Full prompts and response schemas", comparison_sections)
+        self.assertNotIn("Full API request, prompt and response schema", comparison_sections)
         self.assertNotIn("Model stage to vary", [widget.label for widget in app.selectbox])
         specimen = app.selectbox(key="sample-document")
         self.assertEqual(len(specimen.options), len(PROFILES))

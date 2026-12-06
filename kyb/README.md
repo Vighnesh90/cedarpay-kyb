@@ -23,7 +23,7 @@ python -m kyb.evaluate
 python -m kyb.evaluate --all --model gpt-5.4 --reasoning low
 python -m kyb.evaluate --compare gpt-6-luna
 python -m kyb.evaluate --stage-model extraction=gpt-5.4-mini --cases CP-K103 CP-K116
-KYB_REASONING_FRAUD_QUALITY=high python -m kyb.evaluate --model gpt-5.4-mini
+KYB_REASONING_CEDAR_GUARD=high python -m kyb.evaluate --model gpt-5.4-mini
 ```
 
 Open the local workspace and choose **Before AI → Manual review walkthrough**. Submit the included sample and choose **Go to home** to see that payments are disabled. The merchant sees an estimated review time of 24 hours. [Local workspace](http://127.0.0.1:8512)
@@ -32,55 +32,85 @@ Merchant Home shows the account's verification state, next setup action, seven- 
 
 In **Risk Operations → Before AI**, select **Larkspur Supply LLC**. The application and certificate both show **CS-74142**. Type that number and the submitted address, **12 Willow Junction, Portland, OR 97205**, then choose **Approve manually** to show a false approval. Return to the case and select **Reveal typography check** and **Search business registry** to show the altered digits and the genuine demo record, **CS-74124** at **21 Willow Junction**. To demonstrate the hold path, enter the registry values and choose **Keep in review** before recording any approval.
 
-**After AI** offers five use cases with a description in the picker. **Approve a matching document** shows address standardization, **Flag conflicting registration** shows a policy hold, **Translate a Spanish document** shows original-language citations, **Look up a missing address** shows an independent registry result, and **Catch an expired document** requests a newer copy. Select **Edit business details** before submitting to change the four prefilled values. Select **View in Risk Operations** to see the source document, each agent’s findings, and the actual instructions sent to OpenAI. [Demo walkthrough](docs/DEMO.md) · [Original slide notes](docs/SLIDES.md)
+**After AI** offers five use cases with a description in the picker. **Approve a matching document** shows address standardization, **Flag conflicting registration** shows a policy hold, **Translate a Spanish document** shows original-language citations, **Look up a missing address** shows an independent registry result, and **Catch an expired document** requests a newer copy. Select **Edit business details** before submitting to change the four prefilled values. Select **View in Risk Operations** to see the source document, each agent’s findings, and the actual instructions sent to OpenAI. [Recording plan](docs/DEMO.md) · [Original slide notes](docs/SLIDES.md)
 
-Model calls use live OpenAI inference. After AI samples follow the same ingestion path as uploads. Configure `GOOGLE_PLACES_API_KEY` for Google Places business discovery, or use the labeled synthetic directory for the demo. A Places listing can supply an address lead. The policy gate requires independent evidence tying an external address to the exact registered entity before approving it. The optional fraud signal provider uses `KYB_FRAUD_SIGNAL_URL` and `KYB_FRAUD_SIGNAL_TOKEN`. The built-in provider fixtures simulate outcomes for fictional records.
+Model calls use live OpenAI inference. After AI samples follow the same ingestion path as uploads. Configure `GOOGLE_PLACES_API_KEY` for Google Places business discovery, or use the labeled synthetic directory for the demo. A Places listing can supply an address lead. CedarResolve requires independent evidence tying an external address to the exact registered entity before approving it.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  A[Document upload] --> E[Information extraction and translation]
+  A[Document ingestion] --> E[CedarLens: Extraction, classification and translation]
+  A --> F[CedarGuard: Visual tampering detection]
   E --> I[Deterministic document eligibility]
   I <-->|Local allowlists| P[Versioned policy]
-  E --> F[Fraud and quality check]
   I --> Q{Required address missing?}
-  F --> Q{Required address missing?}
-  Q -->|Yes| L[Address verification]
+  F --> Q
+  Q -->|Yes| L[CedarLocate: Independent address verification]
   L <-->|Bounded lookup| G[Business directory or Google Places]
-  Q -->|No| V[Information validation]
+  Q -->|No| V[CedarMatch: Merchant information validation]
   L --> V
-  V --> D[Overall decision]
-  D --> X[Deterministic policy gate]
+  V --> X[CedarResolve: Deterministic verification decision]
+  F --> X
   X -->|Approved| S[Simulated payments enabled]
   X -->|Exception| H[Review, request evidence, or reject]
 ```
 
-1. **Information extraction** reads the original page images without the merchant’s entered values. It transcribes the legal business name, registration number, registered address, labeled expiry date, and issuing authority. It also captures the original heading so the policy check can determine document type. It records page references and original-language excerpts, normalizes unambiguous dates to ISO, and adds English translations where applicable.
-2. **Document eligibility** corroborates the extracted heading and issuing authority against the source and checks both against the local versioned policy. The server selects the policy for the verification requirement and jurisdiction. This stage makes no OpenAI request. The issuing authority comes from the document and is never entered by the merchant.
-3. **Fraud and quality check** inspects the page images for legibility, completeness, potentially altered fields, and contradictions. It considers metadata, measured typography, and third-party risk observations. It returns accepted, rejected, or deferred. A cosmetic anomaly alone does not establish fraud.
-4. **Address verification** runs only for a required address genuinely absent from a legible, complete document. The tool searches by grounded business identity. The merchant-entered address is reserved for the later comparison. A matching Google Maps listing can help a reviewer, while a trusted registry result tied to the exact legal name and registration identifier can satisfy the prototype’s fallback policy.
-5. **Information validation** compares the four merchant values with the cited document values or the corroborated fallback address. It records exact or normalized agreement, mismatches, and missing evidence.
-6. **Overall decision** applies the policy to the structured findings and returns a disposition and rationale. The application independently checks the four matches and confirms that the labeled expiry date is still valid. Image-only uploads can be analyzed and routed for specialist review when the gate cannot independently corroborate the source.
+1. **CedarLens** handles extraction, semantic classification and translation. Using one structured OpenAI request, it transcribes business name, registration number, registered address, issue date, expiry date, and issuing authority. It classifies the document’s purpose, language, and jurisdiction using cited source evidence. Original values and excerpts stay separate from unambiguous ISO dates and targeted English translations. Conflicting readings retain independent citations, and uninspected pages are recorded explicitly.
+2. **Document eligibility** corroborates the model’s classification evidence and issuing authority against the source and applies the versioned policy allowlists by jurisdiction and verification purpose. The issuing authority comes from the document. The eligibility check runs locally in Python.
+3. **CedarGuard** independently inspects the original rendered pages for material visual manipulation. It runs in parallel with CedarLens and returns `LOW`, `HIGH`, or `UNABLE_TO_ASSESS`, with page-specific support for suspicious findings. Separate requests allow independent model and prompt selection and send the images to both models. CedarResolve uses the visual assessment as one verification input.
+4. **CedarLocate** verifies a required address genuinely absent from a complete document. The lookup searches by grounded business identity. The merchant-entered address is reserved for later comparison. A Google Maps listing can supply a lead, while a trusted registry result tied to the exact legal name and registration identifier can satisfy fallback policy.
+5. **CedarMatch** compares the four merchant values with cited document values or the corroborated fallback address. It records exact or normalized agreement, mismatches, and missing evidence.
+6. **CedarResolve** applies deterministic Python rules to the findings. `LOW` passes the visual check, `HIGH` rejects under the verification policy, and inconclusive or invalid findings require human review. Approval requires every applicable policy check, a supported record match, and a valid expiry date.
 
 Equivalent address standardization is the only automatic correction to the fictional record. The service records the old value, new value, and source page. Reviewers can reverse it. Account outcomes and audits live in the current Streamlit session.
 
 ## Evaluation and telemetry
 
+Evaluation Lab opens with the four agent comparison matrices visible. Open **Underlying Measurements** for accuracy breakdowns, reliability counts, terminal timings, and estimated costs. Open **Request and Response Traces** for saved request inputs, prompts, schemas, and responses. [Recorded comparison matrices and selection decisions](docs/EVALUATION_RESULTS.md) · [CedarLens methods and results](docs/PHASE1.md) · [CedarGuard methods and results](docs/PHASE2.md)
+
 The original **six cases** were a subset of a **20-case** synthetic golden set. The current **29-file** corpus includes visually altered registration typography and unapproved, missing, and obscured issuing authorities. The fictional documents use issuer headings, field blocks, and attestations informed by official registration specimens. **Evaluation Lab → Sample documents** previews and downloads the PDF or image used in a run. The answer key stays in `golden.json` outside model requests. Source documents and provider fixtures are separate. These labels are synthetic, with no independent reviewer adjudication. [Hong Kong IRD specimen](https://www.ird.gov.hk/eng/pdf/brc_main.pdf)
 
 | Agent | Accuracy target |
 |---|---|
-| Information extraction | Count each expected field with an exact value and a corroborating source citation. Score explicit missing fields and preservation of original-language evidence separately. |
+| CedarLens | Equally weighted exact extraction, classification, and translation accuracy. |
 | Document eligibility | Compare the local policy result with the expected eligible, ineligible, or uncertain outcome. Score document type and issuing authority separately. The model matrix excludes this stage. |
-| Fraud and quality check | Correct accepted, rejected, or deferred disposition. Report quality defects and substantive integrity concerns separately. |
-| Address verification | On lookup-eligible cases, compare found, not found, unavailable or ambiguous with the golden provider outcome. For found cases, compare the normalized address with the labeled address. |
-| Information validation | Compare each expected field-match Boolean, using the same frozen upstream evidence across model configurations. |
-| Overall decision | Compare the final recommendation with the golden disposition. Measure FAR and FRR on the enforced end-to-end result. |
+| CedarGuard | Balanced visual tampering detection accuracy across manipulated and unmanipulated documents. |
+| CedarLocate | On lookup-eligible cases, compare the disposition with the golden provider outcome. For found cases, compare the normalized address with the labeled address. |
+| CedarMatch | Compare each expected field-match Boolean using the same frozen upstream evidence across model configurations. |
+| CedarResolve | Compare the enforced deterministic disposition with the golden outcome. Track FAR and FRR on the end-to-end result. |
 
 **Final FAR** is false approvals divided by all gold non-approvals. **Final FRR** is false rejections or resubmissions divided by all gold approvals. Human review, additional evidence, and unavailable decisions are reported separately. For longer-term monitoring, independently adjudicate a representative sample of approvals and non-approvals, including reviewed cases. Preserve policy version, agent configurations, and the original and reviewer dispositions. Track counts and denominators by cohort, alongside review coverage. Synthetic results are calibration data.
 
-The bundled evaluation reports open in Evaluation Lab without an API key. They include the recorded scores, timings, and structured findings on the fictional documents. New runs save locally under `runs/`.
+The bundled evaluation reports open in Evaluation Lab without an API key. They include aggregate CedarLens and CedarGuard benchmarks and recorded findings on fictional workflow documents. The genuine document snapshots and full benchmark request traces are stored locally. New runs save under `runs/` and take precedence over bundled summaries.
+
+### Evaluation retry policy
+
+CedarLens, CedarGuard, CedarMatch, CedarLocate, and end-to-end evaluations use the shared policy in `kyb/eval_shared.py`. Each agent inference request gets one attempt and up to one retry for a connection failure, timeout, rate limit, or transient server error. Technical retries wait 0.5 seconds. An explicit output-token-limit response uses the same allowance when a higher finite cap is available. SDK retries are disabled. For tool-backed requests, a failed continuation retries with the existing tool result. Grade any usable final answer normally. Timing includes both attempts and the wait. Cost includes every recorded charge, with unreported usage left unknown. A returned wrong answer is graded on its first attempt.
+
+Report service failures, incorrect answers, invalid or incomplete output, refusals, and unable-to-assess answers separately where receipts support the distinction. Grade a valid unable-to-assess answer against the expected label. Retain all applicable checks in the primary denominator. Report counts with their rate denominators. Split terminal timings by usable response and failure for diagnostics.
+
+The overall score uses **80% accuracy, 10% latency, and 10% cost**. Normalize P50 and P90 separately and weight them 75% and 25%. Full credit applies when all observed values tie. Estimate cost per attempted document from measured tokens and applicable rates. Reasoning is already billed within output tokens. Include known charges from retries and report judge expenditure separately. An incomplete usage receipt leaves full cost unknown. Invoices determine actual charges.
+
+| Underlying measurement | Calculation |
+|---|---|
+| Answer accuracy | Correct answers divided by gradable answers |
+| Service failure rate | Unresolved service failures divided by total cases |
+| Overall task success rate | Correct answers divided by total cases |
+| Retry rate | Retried cases divided by total cases |
+| Retry recovery rate | Cases successfully recovered divided by retried cases |
+
+### Comparable model-latency protocol
+
+Run each supported model and reasoning configuration on the same frozen documents, prompt, schema, renderer, labels, service tier, and retry policy. CedarLens defaults to one request at a time and rotates candidate order by document. Holdout and judge calls stay outside selection-cohort latency and cost. Historical mixed-concurrency rankings are provisional. Preserve earlier artifacts and give each new run a distinct output path. Isolated model latency and production throughput are separate measurements. [CedarLens concurrency investigation and reproduction](docs/PHASE1.md)
+
+### Historical evaluations
+
+The following runs document earlier versions of the workflow and scoring policy.
+
+- The original CedarLens comparison recorded four connection failures without request-level retries. Its historical pooled retest repeated affected configurations separately. The later 11-configuration serial run used the shared policy and recorded zero comparison retries. [CedarLens receipts and historical results](docs/PHASE1_RESULTS.md)
+- The CedarGuard sweep recorded an individual retry with a missing first-attempt usage receipt. Its later cost-coverage retest repeated the full configuration and is recorded separately. [CedarGuard cost remeasurement](docs/PHASE2_RESULTS.md#cost-remeasurement)
+- Earlier tool-backed evaluations used stage-level retries where enabled. A retryable continuation failure could replay the initial OpenAI call and provider lookup. The archived stand-alone ExtractBench pilot used SDK-managed retries. Historical artifacts retain their recorded results and conventions. [Historical public benchmark](docs/PUBLIC_BENCHMARK.md)
 
 ### Live document eligibility evaluation
 

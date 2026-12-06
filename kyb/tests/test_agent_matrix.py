@@ -19,7 +19,7 @@ class MatrixTests(unittest.TestCase):
             return StageResult(output=extraction if stage == "extraction" else None)
 
         with patch.dict("os.environ", {"KYB_REASONING_VALIDATION": "medium"}), patch(
-            "kyb.agent_matrix.run_stage", side_effect=recorded
+            "kyb.agent_matrix.run_evaluated_stage", side_effect=recorded
         ):
             report = run(["CP-K101"], ["model-a", "model-b"], ["low", "high"], None,
                          stages=["validation"], workers=1)
@@ -33,7 +33,7 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(validation[0][2]["extracted"], [])
         self.assertEqual(report["configurations"][0]["stages"]["validation"]["metrics"]
                          ["Validation · reconciliation"], [0, 4])
-        self.assertEqual(report["deterministic_stages"], ["identification"])
+        self.assertEqual(report["deterministic_stages"], ["identification", "decision"])
         self.assertNotIn("identification", report["configurations"][0]["stages"])
         self.assertEqual(report["deterministic_identification"]["cases"]["CP-K101"]["exchanges"], [])
 

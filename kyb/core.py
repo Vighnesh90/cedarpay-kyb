@@ -80,7 +80,6 @@ class Document:
     mime: str
     pages: int
     selected: tuple[int, ...]
-    metadata: dict
 
     def preview(self, page, zoom=1):
         if self.mime != "application/pdf":
@@ -127,8 +126,7 @@ def ingest(name, data):
                     selected = tuple(sorted(anchors | set(
                         page for _, page in [item for item in ranked if item[1] not in anchors][:MAX_MODEL_PAGES - len(anchors)]
                     )))
-                metadata = {key: str(pdf.metadata.get(key, ""))[:150] for key in ("creator", "producer")}
-            return Document(name, data, "application/pdf", pages, selected, metadata)
+            return Document(name, data, "application/pdf", pages, selected)
         except (RuntimeError, ValueError) as exc:
             raise ValueError("Use an intact, unlocked PDF with 1–240 pages.") from exc
     try:
@@ -141,7 +139,7 @@ def ingest(name, data):
                 image.thumbnail((2200, 2200))
                 out = io.BytesIO()
                 image.save(out, format="JPEG", quality=91)
-        return Document(name, out.getvalue(), "image/jpeg", 1, (1,), {})
+        return Document(name, out.getvalue(), "image/jpeg", 1, (1,))
     except (OSError, Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise ValueError("The document image could not be read.") from exc
 
@@ -294,8 +292,52 @@ def document_header(source):
     return headers
 
 
+def semantic_identification(policy, config, doc, extraction, result):
+    """Apply the configured allowlist to Agent 1's source-supported semantic classification."""
+    kind = extraction.document_kind
+    result.update(kind=kind, category=kind, subtype=extraction.document_heading or "",
+                  jurisdiction=extraction.jurisdiction)
+    grounded = next((ref for ref in extraction.classification_evidence if valid_evidence(ref, doc, True)), None)
+    if not grounded or kind == "unknown" or extraction.classification_uncertainty:
+        result["uncertainty"] = "The document type could not be corroborated from the source."
+        return result
+    result["evidence"] = {"page": grounded.page, "snippet": grounded.snippet}
+    if kind not in config["types"]:
+        result.update(verdict="unacceptable", uncertainty="The document type is excluded by this policy.")
+    jurisdictions = config.get("jurisdictions", [policy["country"]])
+    if extraction.jurisdiction == "unknown":
+        if result["verdict"] == "uncertain":
+            result["uncertainty"] = "The issuing jurisdiction could not be established."
+        return result
+
+    issuer = next((item for item in extraction.fields if item.name == "issuing_authority"), None)
+    if not issuer or not field_evidence_supported(issuer, doc):
+        if result["verdict"] == "uncertain":
+            result["uncertainty"] = "The issuing authority could not be corroborated from the source."
+        return result
+    captions = [issuer_caption(line) for line in document_header(doc.source_text(issuer.evidence.page))]
+    allowed = {tuple(plain(value)) for value in config["issuers"]}
+    known = {tuple(plain(value)) for rule in policy["requirements"].values() for value in rule["issuers"]}
+    issuer_label = tuple(plain(issuer.value))
+    if (issuer_label not in {tuple(plain(line)) for line in captions}
+            or ({tuple(plain(line)) for line in captions} & known) - {issuer_label}):
+        if result["verdict"] == "uncertain":
+            result["uncertainty"] = "The issuer is missing or conflicts with another authority in the source header."
+        return result
+    result["issuer"] = issuer.value
+    if result["verdict"] == "unacceptable":
+        return result
+    if extraction.jurisdiction not in jurisdictions:
+        result.update(verdict="unacceptable", uncertainty="The issuing jurisdiction is excluded by this policy.")
+    elif issuer_label not in allowed:
+        result.update(verdict="unacceptable", uncertainty="The issuing authority is excluded by this policy.")
+    else:
+        result.update(verdict="acceptable", uncertainty=None)
+    return result
+
+
 def identify_document(policy, profile, doc, extraction):
-    """Resolve eligibility from the exact source heading, issuer caption and policy."""
+    """Resolve eligibility with the configured policy and corroborated source evidence."""
     requirement = profile["requirement"]
     config = policy["requirements"].get(requirement, {})
     result = {
@@ -307,6 +349,9 @@ def identify_document(policy, profile, doc, extraction):
     if not config or profile.get("country") != policy["country"]:
         result["uncertainty"] = "No policy is configured for the selected jurisdiction and requirement."
         return result
+    if hasattr(extraction, "classification_evidence"):
+        return semantic_identification(policy, config, doc, extraction, result)
+    # Historical extraction objects predate semantic evidence. Retain their original interpretation.
     heading = getattr(extraction, "document_heading", None)
     ref = getattr(extraction, "heading_evidence", None)
     if not heading or not valid_evidence(ref, doc, True) or ref.page != 1 or not contains_phrase(ref.snippet, heading):
@@ -358,25 +403,31 @@ def identification_agrees(identification, result):
                for field in ("kind", "issuer", "jurisdiction", "requirement", "verdict", "policy_id"))
 
 
-def quality_defect(quality, policy):
-    blocking_defects = {"cropped", "obstructed", "unreadable", "missing_pages"}
-    return quality.blur < policy["minimum_quality"] or bool(blocking_defects.intersection(quality.defects))
+def visual_tampering_risk(guard, pages):
+    """Return a valid assessment only when its visual evidence refers to supplied pages."""
+    assessment = getattr(guard, "visual_tampering", None)
+    if assessment is None or not assessment.rationale.strip():
+        return None
+    risk = assessment.risk_level
+    if risk not in {"LOW", "HIGH", "UNABLE_TO_ASSESS"}:
+        return None
+    if (risk == "LOW" and assessment.signals) or (risk == "HIGH" and not assessment.signals):
+        return None
+    if any(signal.page_number not in pages or not signal.signal.strip() or not signal.supporting_evidence.strip()
+           for signal in assessment.signals):
+        return None
+    return risk
 
 
-def integrity_concern(integrity, policy):
-    return integrity.concern != "none" or any(signal.risk in policy["review_risk"] for signal in integrity.signals)
-
-
-def address_lookup_eligible(policy, profile, doc, extraction, identification, fraud_quality):
+def address_lookup_eligible(policy, profile, doc, extraction, identification, guard):
     """Authorize lookup only for a grounded business and a truly absent document address."""
     config = policy["requirements"].get(profile["requirement"], {})
     if (not config.get("allow_address_lookup")
-            or not all((extraction, identification, fraud_quality)) or len(doc.selected) != doc.pages):
+            or not (extraction and identification) or len(doc.selected) != doc.pages
+            or visual_tampering_risk(guard, doc.selected) != "LOW"):
         return False
     resolved = identify_document(policy, profile, doc, extraction)
-    if (resolved["verdict"] != "acceptable" or not identification_agrees(identification, resolved)
-            or fraud_quality.recommendation != "accepted" or fraud_quality.quality.resubmit
-            or quality_defect(fraud_quality.quality, policy) or integrity_concern(fraud_quality.integrity, policy)):
+    if resolved["verdict"] != "acceptable" or not identification_agrees(identification, resolved):
         return False
     layer = "\n".join(doc.source_text(page) for page in doc.selected)
     if incomplete_pagination(layer, doc.pages) or re.search(
@@ -411,32 +462,32 @@ def address_lookup_eligible(policy, profile, doc, extraction, identification, fr
 
 
 def decision(policy, profile, doc, stages, address):
-    """Require independent policy checks to support the overall model recommendation."""
+    """Resolve verification using independently checked evidence and deterministic policy."""
     config = policy["requirements"].get(profile["requirement"])
     if config is None or profile["country"] != policy["country"]:
         return "review", "Outside the US automation policy."
     if set(config.get("fields", ())) != set(FIELDS):
         return "error", "The verification policy is missing a supported field configuration."
-    if any(stage not in stages or stages[stage].output is None for stage in
-           ("extraction", "identification", "fraud_quality", "validation", "decision")):
+    guard = stages.get("cedar_guard")
+    risk = visual_tampering_risk(guard.output if guard else None, doc.selected)
+    if risk == "HIGH":
+        return "rejected", "Material visual signs of document manipulation were detected."
+    if risk == "UNABLE_TO_ASSESS":
+        return "review", "A reviewer needs to assess inconclusive visual evidence."
+    if risk is None:
+        return "review", "A reviewer needs to assess the document because the visual tampering check was unavailable."
+    if any(stage not in stages or stages[stage].output is None for stage in ("extraction", "identification", "validation")):
         return "error", "An analysis stage was unavailable. Payments stay disabled."
-    outcome, reason = _policy_decision(policy, profile, doc, stages, address, config)
-    if outcome == "verified" and stages["decision"].output.disposition != outcome:
-        return "review", "The overall recommendation and the independent policy checks disagree."
-    return outcome, reason
+    return _policy_decision(policy, profile, doc, stages, address, config)
 
 
 def _policy_decision(policy, profile, doc, stages, address, config):
-    e, c, fq, m = (stages[name].output for name in
-                   ("extraction", "identification", "fraud_quality", "validation"))
-    q, i = fq.quality, fq.integrity
+    e, c, guard, m = (stages[name].output for name in ("extraction", "identification", "cedar_guard", "validation"))
     if len(doc.selected) != doc.pages:
         return "review", "Only selected pages were analyzed. Review the full document."
     layer = "\n".join(doc.source_text(page) for page in doc.selected)
     if incomplete_pagination(layer, doc.pages):
         return "resubmit", "The source pagination calls for more pages than the upload contains."
-    if quality_defect(q, policy):
-        return "resubmit", "Upload a clear, complete copy with every required field visible."
     resolved = identify_document(policy, profile, doc, e)
     if not identification_agrees(c, resolved):
         return "review", "The identification result conflicts with the independent policy checks."
@@ -444,9 +495,6 @@ def _policy_decision(policy, profile, doc, stages, address, config):
         return "resubmit", "This document type or issuing authority does not meet the selected policy."
     if resolved["verdict"] != "acceptable":
         return "review", resolved["uncertainty"]
-    third_party = stages["fraud_quality"].tool_result.get("third_party", {})
-    if third_party.get("status") != "clear":
-        return "review", "Third-party integrity evidence is unresolved."
     registration_pattern = config.get("identifier_patterns", {}).get("registration_number")
     if registration_pattern:
         candidates = {normalized("registration_number", value)
@@ -462,7 +510,7 @@ def _policy_decision(policy, profile, doc, stages, address, config):
     for field in FIELDS:
         item = fields.get(field)
         if field == "address" and (not item or not item.value):
-            if not address_lookup_eligible(policy, profile, doc, e, c, fq):
+            if not address_lookup_eligible(policy, profile, doc, e, c, guard):
                 return "review", "The document address could not be established, and independent lookup is ineligible."
             lookup = stages.get("address_verification")
             if not lookup or not lookup.output:
@@ -505,10 +553,6 @@ def _policy_decision(policy, profile, doc, stages, address, config):
         if (len(observations) != 1 or observations[0].state not in {"Exact match", "Normalized match"}
                 or observations[0].submitted != profile.get(field) or observations[0].observed != observed):
             return "review", f"The model and deterministic check disagree on {field.replace('_', ' ')}."
-    if integrity_concern(i, policy):
-        return "review", "An integrity concern or uncertainty needs a specialist. No fraud determination has been made."
-    if q.resubmit or fq.recommendation != "accepted":
-        return "review", "The stages did not agree that the document meets the verification policy."
     if m.concern:
         return "review", "Reconciliation identified an unresolved concern."
     return "verified", "Required document, evidence and matching checks passed under the fictional US policy."

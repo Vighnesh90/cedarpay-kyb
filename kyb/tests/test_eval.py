@@ -1,18 +1,93 @@
 import json
 import unittest
 from datetime import date
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import httpx
 import pymupdf
 from openai import OpenAI
 
-from kyb.agents import LOOKUP_TOOL, Evidence, ExtractedField, Extraction, StageResult, identify_document, run_stage
+from kyb.agents import (ADDRESS_TOOL, LOOKUP_TOOL, Evidence, ExtractedField, Extraction, StageResult,
+                        identify_document, run_stage)
 from kyb.core import FIELDS, ROOT, ingest, new_case, read_json
+from kyb.eval_shared import reliability, run_evaluated_stage, stage_measurement
 from kyb.evaluate import grade, run
 
 
 class StageTests(unittest.TestCase):
+    def test_tool_backed_evaluations_only_retry_the_affected_openai_request(self):
+        for stage, tool, answer in (
+            ("address_verification", LOOKUP_TOOL, {"status": "found", "address": "Sample Street", "rationale": "Match"}),
+            ("validation", ADDRESS_TOOL, {"fields": [], "concern": None, "address_interpretation": None}),
+        ):
+            for recovered in (True, False):
+                with self.subTest(stage=stage, recovered=recovered):
+                    requests = []
+                    elapsed = 0.0
+                    query = {"address": "Sample Street"}
+                    provider = Mock(return_value={"status": "found", "address": "Sample Street"})
+
+                    def advance(seconds):
+                        nonlocal elapsed
+                        elapsed += seconds
+
+                    def handle(request):
+                        advance(0.125)
+                        body = json.loads(request.content)
+                        requests.append(body)
+                        receipt = {"id": f"resp_{len(requests)}", "object": "response", "status": "completed",
+                                   "created_at": 1, "model": "gpt-5.4-mini", "usage": {
+                                       "input_tokens": 100, "output_tokens": 20, "total_tokens": 120,
+                                       "input_tokens_details": {"cached_tokens": 0},
+                                       "output_tokens_details": {"reasoning_tokens": 0}}}
+                        if recovered and len(requests) == 1:
+                            receipt.update(status="failed", output=[], error={"code": "server_error", "message": "Busy"})
+                        elif body["tool_choice"] == "required":
+                            receipt["output"] = [{"type": "function_call", "id": "fc_test", "name": tool["name"],
+                                                  "call_id": "call_test", "arguments": "{}", "status": "completed"}]
+                        elif not recovered:
+                            return httpx.Response(503, json={"error": {"message": "Temporary outage"}})
+                        elif len(requests) == 3:
+                            receipt.update(status="incomplete", output=[], incomplete_details={"reason": "max_output_tokens"})
+                        else:
+                            receipt["output"] = [{"type": "message", "id": "msg_test", "status": "completed",
+                                                  "role": "assistant", "content": [{"type": "output_text",
+                                                      "text": json.dumps(answer), "annotations": []}]}]
+                        return httpx.Response(200, json=receipt)
+
+                    with (patch("kyb.agents.time.perf_counter", side_effect=lambda: elapsed),
+                          patch("kyb.eval_shared.time.sleep", side_effect=advance) as sleep,
+                          patch.dict("os.environ", {f"KYB_RETRY_MAX_OUTPUT_TOKENS_{stage.upper()}": "9000"}),
+                          OpenAI(api_key="mock", http_client=httpx.Client(transport=httpx.MockTransport(handle))) as client):
+                        result = run_evaluated_stage(stage, client, "gpt-5.4-mini", {}, effort="low",
+                                                     authorized_address=query, provider=provider, max_output_tokens=6000)
+
+                    provider.assert_called_once_with(query)
+                    sleep.assert_called_once_with(0.5)
+                    measurement = stage_measurement(result)
+                    self.assertEqual(measurement["retry_delay_ms"], 500)
+                    self.assertEqual(measurement["retry_recovered"], recovered)
+                    known_costs = [entry["response"]["estimated_cost_usd"] for entry in result.exchanges if "response" in entry]
+                    if recovered:
+                        self.assertEqual([request["tool_choice"] for request in requests], ["required", "required", "none", "none"])
+                        self.assertEqual(requests[0], requests[1])
+                        self.assertEqual({**requests[2], "max_output_tokens": 9000}, requests[3])
+                        self.assertEqual(measurement["retries"], 2)
+                        self.assertEqual(result.latency_ms, 1000)
+                        self.assertEqual(result.output.model_dump(), answer)
+                        self.assertEqual(len(known_costs), 4)
+                        self.assertAlmostEqual(result.estimated_cost, 0.00066)
+                    else:
+                        self.assertEqual([request["tool_choice"] for request in requests], ["required", "none", "none"])
+                        self.assertEqual(requests[1], requests[2])
+                        self.assertEqual((measurement["evaluation_outcome"], measurement["retries"]), ("service_failure", 1))
+                        self.assertEqual(result.latency_ms, 875)
+                        self.assertIsNone(result.output)
+                        self.assertIsNone(result.estimated_cost)
+                        self.assertEqual(len(result.exchanges), 3)
+                        self.assertAlmostEqual(sum(known_costs), 0.000165)
+                        self.assertEqual(reliability([{**measurement, "correct": None}])["incorrect_answers"], 0)
+
     def test_stateless_tool_replays_reasoning_without_logging_ciphertext(self):
         requests = []
 
@@ -146,6 +221,7 @@ class EvaluationTests(unittest.TestCase):
         _, profile, policy, models = investigate.call_args.args
         self.assertNotIn("outcome", profile)
         self.assertNotIn("expected", investigate.call_args.kwargs)
+        self.assertIs(investigate.call_args.kwargs["stage_runner"], run_evaluated_stage)
         self.assertNotIn("golden", policy)
         self.assertEqual(report["total_estimated_cost"], 0.01)
         self.assertEqual(report["priced_cases"], 0)
@@ -153,8 +229,8 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(report["priced_requests"], 1)
         self.assertEqual(report["metrics"]["Stage · extraction response available"], [0, 1])
         self.assertEqual(report["field_scope"], list(FIELDS))
-        self.assertEqual(report["extraction_field_scope"], [*FIELDS, "issuing_authority"])
-        self.assertEqual(report["deterministic_stages"], ["identification"])
+        self.assertEqual(report["extraction_field_scope"], [*FIELDS, "issue_date", "issuing_authority"])
+        self.assertEqual(report["deterministic_stages"], ["identification", "decision"])
         self.assertEqual(report["rows"][0]["stages"]["identification"]["execution"], "deterministic")
         self.assertNotIn("identification", report["reasoning"])
         self.assertEqual(models, {"extraction": "model"})

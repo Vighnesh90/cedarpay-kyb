@@ -12,20 +12,25 @@ from kyb.agents import BASELINE_MODEL, BASELINE_REASONING, MODEL_STAGES, STAGES,
 from kyb.core import (OUTCOMES, ROOT, apply_result, ingest, mask, new_case, read_json,
                       record_event, review_case, reverse_corrections, valid_evidence)
 from kyb.evaluate import RUNS, run, save, workflow_fingerprint
+from kyb.eval_shared import RETRY_POLICY
 from kyb.impact import impact
 from kyb.manual_review import MANUAL_REVIEW_PROFILE, manual_demo_document, manual_review
 from kyb.merchant_dashboard import merchant_dashboard
+from kyb.phase1_results import (historical_agent_results, latest_report, phase1_results, reliability_cells, result_section,
+                                reliability_columns)
+from kyb.phase2_results import PHASE2_RUNS, guard_results
 
 POLICY = read_json("policies")
 PROFILES = {p["account_id"]: p for p in read_json("profiles")}
 ARCHIVED_EVALUATIONS = ROOT / "data" / "evaluations"
 STAGE_NAMES = {
-    "extraction": "Information extraction",
+    "extraction": "CedarLens — Extraction, classification and translation",
     "identification": "Document eligibility",
+    "cedar_guard": "CedarGuard — Visual tampering detection",
     "fraud_quality": "Fraud and quality check",
-    "address_verification": "Address verification",
-    "validation": "Information validation",
-    "decision": "Overall decision",
+    "address_verification": "CedarLocate — Independent address verification",
+    "validation": "CedarMatch — Merchant information validation",
+    "decision": "CedarResolve — Verification decision",
     "classification": "Classification",
     "quality": "Document quality",
     "integrity": "Integrity assessment",
@@ -34,7 +39,7 @@ STAGE_NAMES = {
 SCENARIOS = {
     "Approve a matching document": ("CP-K102", "All four details agree once the street abbreviation is standardized."),
     "Flag conflicting registration": (
-        "CP-K104", "Two registration numbers and a risk alert send this submission to review.",
+        "CP-K104", "See how verification handles two conflicting registration numbers.",
     ),
     "Translate a Spanish document": ("CP-K103", "Read the Spanish evidence and compare all four details with the application."),
     "Look up a missing address": ("CP-K121", "Find the address in the business directory and match it to the application."),
@@ -49,7 +54,7 @@ BUSINESS_FIELDS = {
     "address": "Registered business address",
     "expiry_date": "Document expiry date",
 }
-SOURCE_FIELDS = {**BUSINESS_FIELDS, "issuing_authority": "Issuing authority"}
+SOURCE_FIELDS = {**BUSINESS_FIELDS, "issue_date": "Document issue date", "issuing_authority": "Issuing authority"}
 
 CSS = """
 <style>
@@ -329,11 +334,15 @@ def evidence_choices(result):
             if getattr(out, "evidence", None):
                 choices[STAGE_NAMES[name]] = (out.evidence, None)
             if getattr(out, "heading_evidence", None):
-                choices["Information extraction · Document heading"] = (out.heading_evidence, None)
+                choices["Information extraction · Document heading"] = (
+                    out.heading_evidence, getattr(out, "document_heading_translation", None))
             for field in getattr(out, "fields", []):
                 if field.evidence:
                     choices[f"{STAGE_NAMES[name]} · {SOURCE_FIELDS.get(field.name, field.name)}"] = (
                         field.evidence, getattr(field, "translation", None))
+                for index, alternative in enumerate(getattr(field, "alternatives", []), start=1):
+                    choices[f"{SOURCE_FIELDS.get(field.name, field.name)} · Reading {index}"] = (
+                        alternative.evidence, alternative.translation)
             integrity = getattr(out, "integrity", out)
             for index, signal in enumerate(getattr(integrity, "signals", []), start=1):
                 if signal.evidence:
@@ -366,6 +375,15 @@ def stage_display(name, item):
         if name == "identification" and item.tool_result:
             st.caption("Applied policy")
             st.json(redact(item.tool_result), expanded=False)
+    elif name == "cedar_guard":
+        assessment = out.visual_tampering
+        st.markdown(f'**Visual assessment** · {assessment.risk_level.replace("_", " ").title()}')
+        st.text(redact(assessment.rationale))
+        for finding in assessment.signals:
+            field = f" · {finding.affected_field}" if finding.affected_field else ""
+            st.caption(redact(f"Page {finding.page_number}{field}"))
+            st.text(redact(finding.signal))
+            st.text(redact(finding.supporting_evidence))
     elif name in {"fraud_quality", "quality", "integrity"}:
         quality = out.quality if name == "fraud_quality" else out if name == "quality" else None
         integrity = out.integrity if name == "fraud_quality" else out if name == "integrity" else None
@@ -392,6 +410,10 @@ def stage_display(name, item):
             st.caption("Metadata, typography and provider signals")
             st.json(redact(signals), expanded=False)
     elif name == "extraction":
+        if getattr(out, "document_kind", None) and out.jurisdiction:
+            st.caption(f'{out.document_kind.replace("_", " ").title()} · {out.language} · {out.jurisdiction}')
+        if uncertainty := getattr(out, "classification_uncertainty", None):
+            st.text(redact(uncertainty))
         st.dataframe([{"Field": SOURCE_FIELDS.get(f.name, f.name.replace("_", " ")), "Source value": mask(f.name, f.value),
                        "Normalized value": f.normalized,
                        "Status": f.certainty, "Page": f.evidence.page if f.evidence else None,
@@ -405,8 +427,10 @@ def stage_display(name, item):
             st.text(redact(out.address))
         st.text(redact(out.rationale))
     elif name == "decision":
-        st.text(f"Agent recommendation: {outcome_label(out.disposition)}")
+        st.text(f"Verification outcome · {outcome_label(out.disposition)}")
         st.text(redact(out.rationale))
+        if fraud_check := item.tool_result.get("fraud_check"):
+            st.caption(f'CedarGuard policy action · {fraud_check.replace("_", " ").title()}')
     elif name in {"validation", "matching"}:
         st.dataframe([{"Field": BUSINESS_FIELDS.get(f.name, f.name.replace("_", " ")), "Result": f.state,
                        "Submitted": mask(f.name, f.submitted), "Observed": mask(f.name, f.observed)}
@@ -510,8 +534,9 @@ def workbench():
             request_details(result["stages"])
             with st.expander("What information was received from OpenAI?"):
                 for name, item in result["stages"].items():
-                    st.markdown(f"**{STAGE_NAMES[name]}**")
-                    st.json([exchange.get("response") for exchange in item.exchanges], expanded=False)
+                    if item.exchanges:
+                        st.markdown(f"**{STAGE_NAMES[name]}**")
+                        st.json([exchange.get("response") for exchange in item.exchanges], expanded=False)
         st.subheader("Human review & audit")
         if case["outcome"] == "verified" and case["audit"] == "Not selected":
             if st.button("Select this decision for demo audit"):
@@ -642,7 +667,7 @@ def case_results(report, alternate):
                 check = eligibility["output"]
                 authority = check["issuer"] or "Authority unconfirmed"
                 st.caption(f'Local document eligibility · {check["verdict"].title()} · {authority}')
-            if verdict:
+            if verdict and "decision" not in (report if title == "Selected run" else alternate).get("deterministic_stages", []):
                 st.caption(f'Agent recommendation · {outcome_label(verdict)}')
                 if recommendation.get("rationale"):
                     st.text(recommendation["rationale"])
@@ -682,9 +707,37 @@ def comparable_runs(report, alternate):
             and {row["id"] for row in report["rows"]} == {row["id"] for row in alternate["rows"]})
 
 
-def workflow_runs(reports, digests):
+def workflow_methodology():
+    with st.expander("Scoring Methodology and Rationale"):
+        st.markdown(
+            "#### Accuracy\n"
+            "Compare the enforced disposition with the golden decision for every workflow case. "
+            "False acceptance uses expected non-approvals as the denominator. False rejection uses expected approvals. "
+            "The recorded runs use CedarPay synthetic golden cases and simulated providers. "
+            "[Golden case source](https://github.com/Vighnesh90/cedarpay-kyb/blob/main/kyb/data/golden.json)\n\n"
+            "#### Latency and cost\n"
+            "Workflow timing covers parallel stages, conditional lookup, local policy, and any evaluation retries. "
+            "Use terminal latency and the sum of priced model exchanges, including timed waits and billable retries. "
+            "A run with missing usage has incomplete cost coverage.\n\n"
+            "#### Evaluation retry policy\n"
+            f"{RETRY_POLICY} Grade recovered answers normally and record terminal service failures separately from wrong answers.\n\n"
+            "#### Comparison and selection\n"
+            "Compare saved runs with matching case IDs, policy, report schema, corpus, workflow revision, "
+            "and provider mode. These workflow reports show measured outcomes, timings, and cost. "
+            "The agent matrices provide the 80/10/10 scores for isolated model selection."
+        )
+
+
+def workflow_runs(reports, digests, historical_matrix_report):
     if not reports:
         st.info("No results yet. Open Run a test to evaluate a sample document.")
+        with st.expander("Underlying Measurements"):
+            st.caption("Measurements appear after a recorded run.")
+        workflow_methodology()
+        with st.expander("Agent Details"):
+            st.caption("Case details appear after a recorded run.")
+        with st.expander("Request and Response Traces"):
+            st.caption("No workflow traces are recorded.")
         return
     configured, baseline = routing_settings(), baseline_settings()
 
@@ -703,9 +756,15 @@ def workflow_runs(reports, digests):
                and report_matches_documents(report, digests)]
     current.sort(key=lambda idx: (len(reports[idx]["rows"]), setup_name(reports[idx]) == "CedarPay setup"),
                  reverse=True)
+    matrix = st.container()
     summary = st.container()
-    with st.expander("Choose a run"):
+    measurements = st.expander("Underlying Measurements")
+    workflow_methodology()
+    details = st.expander("Agent Details")
+    with details:
         historical = [idx for idx in range(len(reports)) if idx not in current]
+        historical.sort(key=lambda idx: (len(reports[idx]["rows"]), setup_name(reports[idx]) == "CedarPay setup"),
+                        reverse=True)
         show_all = bool(historical) and (not current or st.checkbox("Include previous revisions"))
         choices = [*current, *historical] if show_all else current
         labels = {idx: workflow_run_label(reports[idx], setup_name(reports[idx])) for idx in choices}
@@ -725,32 +784,78 @@ def workflow_runs(reports, digests):
         st.subheader(setup_name(report))
         st.caption(labels[picked].removeprefix(f"{setup_name(report)} · "))
         if picked not in current:
-            st.info("This run used a previous workflow, policy, or set of documents.")
+            st.info("Historical run on fictional documents with simulated providers.")
         for col, (label, (key, help_text)) in zip(st.columns(3), RESULT_METRICS.items()):
+            _, checks = report["metrics"].get(key, [0, 0])
+            help_text = (f'{help_text} Synthetic CedarPay golden cases · {len(report["rows"])} documents, '
+                         f'{checks} reference checks. [Answer key](https://github.com/Vighnesh90/cedarpay-kyb/blob/main/kyb/data/golden.json)')
             col.metric(label, count_for(report, key).replace("/", " of "), help=help_text)
         duration = seconds(report["median_latency_ms"])
         timing = f"{duration:g} s per case (median)" if duration is not None else "Duration unavailable"
-        st.caption(f'{timing} · {money(report["total_estimated_cost"])} estimated model cost for this run')
-    if alternate:
-        with st.expander(f"Compare with {setup_name(alternate)}"):
-            st.dataframe([{
-                "Setup": setup_name(run),
-                **{label: count_for(run, key) for label, (key, _) in RESULT_METRICS.items()},
-                "Median time (s)": seconds(run["median_latency_ms"]),
-                "Model cost": money(run["total_estimated_cost"]),
-            } for run in (report, alternate)], hide_index=True, width="stretch")
-    with st.expander("Explore case results"):
+        coverage = " in known charges with incomplete usage" if report.get("complete_cost_estimate") is False else ""
+        st.caption(f'{timing} · {money(report["total_estimated_cost"])} estimated model cost{coverage}')
+    with matrix:
+        st.dataframe([{
+            "Setup": setup_name(run),
+            **{label: count_for(run, key) for label, (key, _) in RESULT_METRICS.items()},
+            "Median time (s)": seconds(run["median_latency_ms"]),
+            "Model cost": money(run["total_estimated_cost"]),
+        } for run in (report, alternate) if run is not None], hide_index=True, width="stretch")
+    with details:
         case_results(report, alternate)
-    with st.expander("Detailed scores and timing"):
+        if historical_matrix_report:
+            with st.expander("Earlier decision model comparison"):
+                historical_agent_results("Historical decision recommendation", "decision",
+                                         historical_matrix_report, details=False)
+    with measurements:
+        reliability = report.get("evaluation_reliability", {})
+        if reliability:
+            st.dataframe([
+                {"Scope": label, **reliability_cells(values),
+                 "Usable-response P50 (s)": values.get("success_p50_seconds"),
+                 "Usable-response P90 (s)": values.get("success_p90_seconds"),
+                 "Failure P50 (s)": values.get("failure_p50_seconds"),
+                 "Failure P90 (s)": values.get("failure_p90_seconds")}
+                for label, values in [("End-to-end workflow", reliability.get("workflow", {})),
+                                      *((STAGE_NAMES.get(stage, stage), values)
+                                        for stage, values in reliability.get("stages", {}).items())]
+            ], column_config=reliability_columns(
+                "Synthetic CedarPay golden cases. Correct usable responses divided by gradable responses. "
+                "[Golden case source](https://github.com/Vighnesh90/cedarpay-kyb/blob/main/kyb/data/golden.json)"
+            ), hide_index=True, width="stretch")
         metrics = sorted(report["metrics"].keys() | alternate["metrics"].keys()) if alternate else report["metrics"]
+        golden = "[CedarPay synthetic golden cases](https://github.com/Vighnesh90/cedarpay-kyb/blob/main/kyb/data/golden.json)"
         st.dataframe([{"Metric": name, "Selected run": count_for(report, name),
                        **({"Comparison run": count_for(alternate, name)} if alternate else {})}
-                      for name in metrics], hide_index=True, width="stretch")
+                      for name in metrics],
+                     column_config={"Selected run": st.column_config.TextColumn(
+                         help=f'{golden} · {len(report["rows"])} synthetic documents. Each cell shows '
+                              "the count meeting the listed metric over all applicable checks."),
+                         **({"Comparison run": st.column_config.TextColumn(
+                             help=f'{golden} · {len(alternate["rows"])} synthetic documents. Each cell shows '
+                                  "the count meeting the listed metric over all applicable checks."
+                         )} if alternate else {})},
+                     hide_index=True, width="stretch")
         st.dataframe(list(stage_run_rows(report)), hide_index=True, width="stretch")
         if alternate:
             st.write("**Comparison stage performance**")
             st.dataframe(list(stage_run_rows(alternate)), hide_index=True, width="stretch")
         st.caption("Stage latency covers attempted stages. Average cost covers priced attempts.")
+
+    with st.expander("Request and Response Traces"):
+        available = {"Selected run": report}
+        if alternate:
+            available["Comparison run"] = alternate
+        run = st.selectbox("Trace run", available, key="workflow-trace-run")
+        cases = {row["id"]: row for row in available[run]["rows"]}
+        case = st.selectbox("Trace case", cases, key="workflow-trace-case")
+        if case:
+            exchanges = {STAGE_NAMES.get(name, name): stage["exchanges"]
+                         for name, stage in cases[case]["stages"].items() if stage.get("exchanges")}
+            if exchanges:
+                st.json(exchanges, expanded=False)
+            else:
+                st.caption("This case has no recorded API exchanges.")
 
 
 def count_for(report, name):
@@ -775,66 +880,15 @@ def seconds(milliseconds):
     return round(milliseconds / 1000, 3) if milliseconds is not None else None
 
 
-def agent_matrix(digests):
+def historical_matrix():
     paths = sorted(MATRIX_RUNS.glob("*.json"), key=lambda path: path.stat().st_mtime, reverse=True)
     path = paths[0] if paths else ARCHIVED_EVALUATIONS / "agent-matrix.json"
     if not path.exists():
-        st.info("No agent matrix has been recorded.")
-        return
+        return None
     try:
-        report = json.loads(path.read_text())
+        return json.loads(path.read_text())
     except (OSError, ValueError):
-        st.info("The latest agent matrix could not be loaded.")
-        return
-    if (report["policy_version"] != POLICY["version"] or report.get("workflow_sha256") != workflow_fingerprint()
-            or not report_matches_documents(report, digests)):
-        st.caption("This model matrix used an earlier workflow, policy, or set of document files.")
-    winners = report.get("winners", {})
-    if winners:
-        st.subheader("Highest-scoring configuration by agent")
-        st.dataframe([{
-            "Agent": STAGE_NAMES[stage],
-            "Model": row["model"],
-            "Reasoning": row["reasoning_effort"],
-            "Composite (/100)": round(row["composite_score"], 1),
-        } for stage, row in winners.items()], hide_index=True, width="stretch")
-    st.caption(f'{len(report["case_ids"])} fictional cases · {report["policy_version"]} · '
-               'Dependent agents use the same upstream inputs for each comparison.')
-    configurations = report["configurations"]
-    if "deterministic_identification" in report:
-        metrics = report["deterministic_identification"]["metrics"]
-        count = metrics.get("Identification · expected verdict")
-        if count:
-            st.caption(f"Local document eligibility matched {count[0]}/{count[1]} references. "
-                       "This rule has no model ranking.")
-    stages = [stage for stage in STAGE_NAMES if any(stage in row["stages"] for row in configurations)]
-    selected = st.selectbox("Agent", stages, format_func=STAGE_NAMES.get, key="matrix-stage")
-    rows = []
-    for config in configurations:
-        if selected not in config["stages"]:
-            continue
-        result = config["stages"][selected]
-        accuracy = result.get("accuracy")
-        composite = result.get("composite_score")
-        rows.append({
-            "Model": config["model"],
-            "Reasoning": config["reasoning_effort"],
-            "Structured / eligible": f'{result["available"]}/{result.get("eligible", result["cases"])}',
-            "Accuracy (%)": round(100 * accuracy, 1) if accuracy is not None else None,
-            "Composite (/100)": round(composite, 1) if composite is not None else None,
-            "P50 (s)": seconds(result.get("p50_ms", result["median_ms"])),
-            "P90 (s)": seconds(result.get("p90_ms")),
-            "Mean model cost": money(result.get("mean_case_cost_usd")),
-            "Total reasoning tokens": result["reasoning_tokens"],
-            **{metric.split(" · ", 1)[-1].capitalize(): f"{n}/{d}"
-               for metric, (n, d) in result["metrics"].items()},
-        })
-    rows.sort(key=lambda row: row["Composite (/100)"] if row["Composite (/100)"] is not None else -1,
-              reverse=True)
-    st.dataframe(rows, hide_index=True, width="stretch")
-    if any(row["Composite (/100)"] is not None for row in rows):
-        st.caption("Composite weighs accuracy at 80%, cost at 10% and latency at 10%. "
-                   "Latency weights p50 at 75% and p90 at 25%. Scores compare configurations within the selected agent.")
+        return None
 
 
 def live_lab_controls(labels):
@@ -920,9 +974,27 @@ def lab():
     digests = document_digests()
     results, samples, live = st.tabs(["Results", "Sample documents", "Run a test"])
     with results:
-        workflow_runs(saved_reports(), digests)
-        with st.expander("Compare models by agent"):
-            agent_matrix(digests)
+        historical = historical_matrix()
+        phase1_results(latest_report(), historical)
+        guard_results(latest_report(PHASE2_RUNS), historical)
+        for stage in ("validation", "address_verification"):
+            historical_agent_results(STAGE_NAMES[stage], stage, historical)
+        reports = saved_reports()
+        status = "Recorded workflow results" if reports else "Evaluation results pending"
+        concerns = []
+        if reports:
+            latest = reports[0]
+            metrics = latest["metrics"]
+            for metric, label in (("Final · false acceptance", "false approvals"),
+                                  ("Final · false rejection", "false rejections")):
+                if count := metrics.get(metric, (0, 0))[0]:
+                    concerns.append(f"{count} {label}")
+            reliability = latest.get("evaluation_reliability", {}).get("workflow", {})
+            if failures := reliability.get("service_failures"):
+                concerns.append(f"{failures} service failure(s)")
+        concern = f"Latest recorded run · {', '.join(concerns)}" if concerns else ""
+        with result_section("End-to-End Evaluation — Workflow outcomes", status=status, concern=concern):
+            workflow_runs(reports, digests, historical)
     with samples:
         sample_documents(labels)
     with live:

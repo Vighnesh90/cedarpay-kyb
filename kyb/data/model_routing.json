@@ -1,10 +1,13 @@
 {
+  "matrix_report": "runs/kyb-agent-matrix/2026-12-06-gpt54-low-agent-selection.json",
+  "policy_version": "US-KYB-1.5",
+  "workflow_sha256": "0c0e370acc28d2ac93f2cc84cb27098b3af01f63332c02b5ebeb7b53e54b1f28",
   "stages": {
     "extraction": {
       "model": "gpt-6-luna",
       "reasoning_effort": "low"
     },
-    "fraud_quality": {
+    "cedar_guard": {
       "model": "gpt-6-luna",
       "reasoning_effort": "low"
     },
@@ -15,10 +18,14 @@
     "validation": {
       "model": "gpt-6-luna",
       "reasoning_effort": "low"
-    },
-    "decision": {
-      "model": "gpt-6-luna",
-      "reasoning_effort": "low"
     }
+  },
+  "baseline_report": "runs/kyb/2026-12-06-gpt54-low-baseline.json",
+  "validation_report": "runs/kyb/2026-12-06-selected-agent-workflow.json",
+  "layout_validation_reports": {
+    "configured": "runs/kyb/2026-12-06-registry-layout-configured.json",
+    "baseline": "runs/kyb/2026-12-06-registry-layout-gpt54-low.json",
+    "workflow_sha256": "91fb26015baacccfca5d9f66865fef6d1d77be49777940371f7d23d08172428e",
+    "corpus_sha256": "0d97f9ced270cfc1b0514cc084d51f886a00f3c5818d92c15c4a6d471faf880e"
   }
 }
